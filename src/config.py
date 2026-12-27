@@ -114,6 +114,7 @@ class VettingConfig:
     per_transit_snr_min_median: float
     max_single_transit_share: float
     folded_bins: int
+    variability_duty_cycle: float
 
 
 @dataclass(frozen=True)

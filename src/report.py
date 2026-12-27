@@ -555,3 +555,66 @@ def reference_page(markdown: str) -> str:
     if lines and lines[0].startswith("# "):
         lines = lines[1:]
     return "\n".join(lines).strip()
+
+
+def variability_note(
+    period_days: float, duration_hours: float, secondary_sigma: float, limit: float
+) -> str:
+    """Warn that a long dip looks like stellar variability.
+
+    The note informs the reader. It does not change the vetting status.
+
+    Parameters
+    ----------
+    period_days : float
+        Period in days.
+    duration_hours : float
+        Dip duration in hours.
+    secondary_sigma : float
+        Depth at the secondary phase in sigma; negative means brighter.
+    limit : float
+        Fraction of the period above which the note appears.
+
+    Returns
+    -------
+    str
+        Note, or an empty string for a short dip.
+    """
+    duty_cycle = duration_hours / (24.0 * period_days)
+    if duty_cycle <= limit:
+        return ""
+    note = (
+        f"The dip lasts {duty_cycle:.0%} of the period, which suggests stellar "
+        "variability instead of a transit."
+    )
+    if secondary_sigma < 0:
+        note += (
+            f" The star is also brighter at the opposite phase "
+            f"({abs(secondary_sigma):.1f} sigma)."
+        )
+    return note
+
+
+def recovery_by_star(recoveries: pd.DataFrame) -> pd.DataFrame:
+    """Count recovered injections for each star.
+
+    Parameters
+    ----------
+    recoveries : pandas.DataFrame
+        Injection table with ``tic_id`` and ``recovered``.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Star, injections, recoveries and recovered percentage.
+    """
+    groups = recoveries.groupby("tic_id")["recovered"]
+    table = groups.agg(["size", "sum"]).reset_index()
+    return pd.DataFrame(
+        {
+            "TIC": table["tic_id"],
+            "Injected": table["size"],
+            "Recovered": table["sum"].astype(int),
+            "Recovered (%)": (100 * table["sum"] / table["size"]).map("{:.0f}".format),
+        }
+    )

@@ -116,3 +116,13 @@ def test_site_helpers(config):
     table = report.settings_table(config.crossmatch)
     assert "period_tolerance_relative" in table["Parameter"].tolist()
     assert report.reference_page("# Title\n\nText\n") == "Text"
+
+
+def test_variability_note_and_recovery_by_star():
+    assert report.variability_note(4.0, 3.0, -9.0, 0.2) == ""
+    note = report.variability_note(0.8, 6.0, -9.0, 0.2)
+    assert "31%" in note and "9.0 sigma" in note
+    assert "brighter" not in report.variability_note(0.8, 6.0, 2.0, 0.2)
+    table = pd.DataFrame({"tic_id": [1, 1, 2], "recovered": [True, False, False]})
+    rows = report.recovery_by_star(table).values.tolist()
+    assert rows == [[1, 2, 1, "50"], [2, 1, 0, "0"]]
