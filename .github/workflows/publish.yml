@@ -26,6 +26,8 @@ jobs:
     if: github.event_name == 'push'
     needs: check
     runs-on: ubuntu-latest
+    # Waits for the required reviewer of this environment.
+    environment: publication
     permissions:
       contents: write
     concurrency: gh-pages

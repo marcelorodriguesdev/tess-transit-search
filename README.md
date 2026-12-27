@@ -1,13 +1,13 @@
 # TESS transit search
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/<user>/<repo>/HEAD)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/marcelorodriguesdev/tess-transit-search/HEAD)
 
 An independent, reproducible search for transit-like signals in TESS SPOC light
 curves of 20 stars. Every detection is compared with the TESS Objects of Interest
 (TOI) list and with the TESS threshold-crossing events (TCEs). Detections without a
 match go through a vetting checklist.
 
-Site: `https://<user>.github.io/<repo>/` (placeholder)
+Site: <https://marcelorodriguesdev.github.io/tess-transit-search/>
 
 ![Depth and period of every detection, by catalog status](results/detections.png)
 
@@ -129,13 +129,14 @@ The acknowledgement texts are in the reference list.
 
 ## How to cite
 
-Use [CITATION.cff](CITATION.cff). Its author, ORCID, date, version and URL are
-placeholders.
+Use [CITATION.cff](CITATION.cff).
 
-## Setup before publication
+## Publication
 
-Replace the placeholders in `README.md`, `CITATION.cff` and `LICENSE`. Then create the
-`gh-pages` branch once with `quarto publish gh-pages site`, as the
+`publish.yml` starts on every push to `main`. It runs the checks and then waits for
+approval in the `publication` environment. Nothing is published before the reviewer
+approves. In a fork, add the reviewer before the first push, and create the `gh-pages`
+branch once with `quarto publish gh-pages site`, as the
 [Quarto guide](https://quarto.org/docs/publishing/github-pages.html) describes.
 
 ### Automatic updates (prepared, not active)
@@ -160,9 +161,7 @@ Do these steps by hand before the first run:
 
 **Order of approval:** merge the pull request first, then approve `publish`.
 
-**Merging also publishes.** `publish.yml` publishes on every push to `main`, and a
-merge is a push. The approval in `publication` therefore does not hold back the site
-after a merge. To make it a real gate, add `environment: publication` to the `publish`
-job in `publish.yml`.
+A merge is a push to `main`, so it starts `publish.yml` too. Two approvals then wait.
+Approve one and reject the other, because both publish the same `main`.
 
 The workflows use only the default `GITHUB_TOKEN`.
