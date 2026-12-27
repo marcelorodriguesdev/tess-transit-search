@@ -1,0 +1,29 @@
+{
+  "run_date": "2026-12-27",
+  "toi_table_date": "2026-12-24",
+  "n_targets": 20,
+  "n_targets_with_detection": 17,
+  "n_detections": 22,
+  "classification_counts": {
+    "matches a known TOI": 17,
+    "matches a known TCE": 2,
+    "new": 3
+  },
+  "vetting_counts": {
+    "requires follow-up": 2,
+    "rejected by checks": 1
+  },
+  "random_seed": 20261227,
+  "search_profile": "production",
+  "software_versions": {
+    "python": "3.12.16",
+    "lightkurve": "2.6.0",
+    "astropy": "8.0.3",
+    "astroquery": "0.4.12",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "plotly": "7.3.0"
+  }
+}

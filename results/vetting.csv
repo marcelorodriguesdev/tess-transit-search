@@ -1,0 +1,16 @@
+detection_id,tic_id,check,result,value,detail,status
+436166416-02,436166416,odd_even,pass,1.5305791857151352,odd/even depth difference in sigma,rejected by checks
+436166416-02,436166416,secondary_eclipse,pass,-12.391249951958509,depth at the secondary phase in sigma,rejected by checks
+436166416-02,436166416,transit_count,pass,39.0,transits with enough data,rejected by checks
+436166416-02,436166416,duration_consistency,fail,2.40100439622831,observed duration / longest circular-orbit duration,rejected by checks
+436166416-02,436166416,per_transit_snr,pass,4.6537742917566165,median SNR per transit; strongest transit holds 5% of SNR,rejected by checks
+80713983-01,80713983,odd_even,pass,0.44906573077086803,odd/even depth difference in sigma,requires follow-up
+80713983-01,80713983,secondary_eclipse,pass,-12.886832606802981,depth at the secondary phase in sigma,requires follow-up
+80713983-01,80713983,transit_count,pass,117.0,transits with enough data,requires follow-up
+80713983-01,80713983,duration_consistency,not available,,observed duration / longest circular-orbit duration,requires follow-up
+80713983-01,80713983,per_transit_snr,pass,1.6864736977264363,median SNR per transit; strongest transit holds 4% of SNR,requires follow-up
+231559817-02,231559817,odd_even,pass,0.5772666483536499,odd/even depth difference in sigma,requires follow-up
+231559817-02,231559817,secondary_eclipse,pass,-9.382927323177352,depth at the secondary phase in sigma,requires follow-up
+231559817-02,231559817,transit_count,pass,90.0,transits with enough data,requires follow-up
+231559817-02,231559817,duration_consistency,not available,,observed duration / longest circular-orbit duration,requires follow-up
+231559817-02,231559817,per_transit_snr,pass,1.302998311962202,median SNR per transit; strongest transit holds 3% of SNR,requires follow-up
