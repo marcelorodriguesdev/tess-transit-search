@@ -34,6 +34,8 @@ class DownloadConfig:
     max_workers: int
     tce_max_workers: int
     timeout_s: float
+    attempts: int
+    retry_wait_s: float
     toi_url: str
     tce_index_url: str
     archive_root_url: str

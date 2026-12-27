@@ -4,9 +4,11 @@ import logging
 import re
 import shutil
 import ssl
+import time
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date
+from functools import partial
 from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
@@ -16,6 +18,9 @@ import lightkurve as lk
 import numpy as np
 import pandas as pd
 from astroquery.mast import Observations
+from lightkurve.utils import LightkurveError
+from requests import PreparedRequest, RequestException, Response, Session
+from requests.adapters import HTTPAdapter
 
 from src.config import DownloadConfig, SelectionConfig
 
@@ -54,6 +59,71 @@ DOWNLOAD_ENDPOINT = "https://mast.stsci.edu/api/v0.1/Download/file?uri="
 USER_AGENT = "tess-transit-search"
 
 
+RETRYABLE_ERRORS = (RequestException, OSError, LightkurveError)
+
+
+class TimeoutAdapter(HTTPAdapter):
+    """HTTP adapter that adds a time limit to requests without one.
+
+    Astroquery sends MAST queries without a time limit, so a lost answer would
+    block the pipeline forever.
+    """
+
+    def __init__(self, timeout_s: float) -> None:
+        self.timeout_s = timeout_s
+        super().__init__()
+
+    def send(
+        self, request: PreparedRequest, *args: object, **options: object
+    ) -> Response:
+        """Send a request with a time limit in seconds."""
+        if options.get("timeout") is None:
+            options["timeout"] = self.timeout_s
+        return super().send(request, *args, **options)
+
+
+def limit_waiting_time(sessions: list[Session], timeout_s: float) -> None:
+    """Apply a time limit to every request of the given sessions.
+
+    Parameters
+    ----------
+    sessions : list of requests.Session
+        Sessions to change.
+    timeout_s : float
+        Longest wait without an answer, in seconds.
+    """
+    for session in sessions:
+        session.mount("https://", TimeoutAdapter(timeout_s))
+
+
+def retry[T](action: Callable[[], T], label: str, attempts: int, wait_s: float) -> T:
+    """Repeat an archive access after a network or incomplete-file error.
+
+    Parameters
+    ----------
+    action : callable
+        Access to run.
+    label : str
+        Description for the log.
+    attempts : int
+        Largest number of attempts. The last error is raised.
+    wait_s : float
+        Pause in seconds, multiplied by the attempt number.
+
+    Returns
+    -------
+    T
+        Result of the action.
+    """
+    for attempt in range(1, attempts):
+        try:
+            return action()
+        except RETRYABLE_ERRORS as error:
+            LOGGER.warning("%s: attempt %d failed: %s", label, attempt, error)
+            time.sleep(wait_s * attempt)
+    return action()
+
+
 def download_file(url: str, destination: Path, timeout_s: float) -> Path:
     """Download a file once and never overwrite it.
 
@@ -75,19 +145,19 @@ def download_file(url: str, destination: Path, timeout_s: float) -> Path:
         LOGGER.info("Using saved file %s", destination)
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
-    partial = destination.with_suffix(destination.suffix + ".part")
+    unfinished = destination.with_suffix(destination.suffix + ".part")
     request = Request(url, headers={"User-Agent": USER_AGENT})
     # Some system certificate stores lack the root that signs archive.stsci.edu.
     context = ssl.create_default_context(cafile=certifi.where())
     with (
         urlopen(request, timeout=timeout_s, context=context) as response,
-        partial.open("wb") as out,
+        unfinished.open("wb") as out,
     ):
         shutil.copyfileobj(response, out)
         expected = response.headers.get("Content-Length")
-    if expected is not None and partial.stat().st_size != int(expected):
+    if expected is not None and unfinished.stat().st_size != int(expected):
         raise OSError(f"Incomplete download of {url}")
-    partial.rename(destination)
+    unfinished.rename(destination)
     LOGGER.info("Downloaded %s", url)
     return destination
 
@@ -301,6 +371,40 @@ def format_targets(selected: pd.DataFrame) -> pd.DataFrame:
     ).reset_index(drop=True)
 
 
+def download_product(
+    product: lk.SearchResult, uri: str, raw_dir: Path, flux_column: str
+) -> lk.LightCurve:
+    """Download and read one light curve, deleting an incomplete file.
+
+    Parameters
+    ----------
+    product : lightkurve.SearchResult
+        Search result with one row.
+    uri : str
+        MAST data URI of the product.
+    raw_dir : Path
+        Raw data directory.
+    flux_column : str
+        Flux column name.
+
+    Returns
+    -------
+    lightkurve.LightCurve
+        Complete light curve.
+    """
+    try:
+        curve = product.download(
+            quality_bitmask="none", flux_column=flux_column, download_dir=str(raw_dir)
+        )
+    except RETRYABLE_ERRORS:
+        for incomplete in raw_dir.glob(f"mastDownload/*/*/{uri.rsplit('/', 1)[1]}"):
+            incomplete.unlink()
+        raise
+    if curve is None:
+        raise OSError(f"Download of {uri} returned nothing")
+    return curve
+
+
 def download_light_curves(
     tic_id: int, raw_dir: Path, settings: DownloadConfig
 ) -> list[dict[str, object]]:
@@ -320,8 +424,18 @@ def download_light_curves(
     list of dict
         Inventory rows: sector, cadence (seconds), points, flux column and file.
     """
-    found = lk.search_lightcurve(
-        f"TIC {tic_id}", mission=settings.mission, author=settings.author
+    limit_waiting_time(
+        [Observations._session, Observations._portal_api_connection._session],
+        settings.timeout_s,
+    )
+    label = f"TIC {tic_id}"
+    limits = (settings.attempts, settings.retry_wait_s)
+    found = retry(
+        lambda: lk.search_lightcurve(
+            label, mission=settings.mission, author=settings.author
+        ),
+        f"{label} search",
+        *limits,
     )
     if len(found) == 0:
         raise ValueError(f"TIC {tic_id}: MAST returned no SPOC light curve")
@@ -329,13 +443,11 @@ def download_light_curves(
     for index in range(len(found)):
         product = found[index]
         uri = str(product.table["dataURI"][0])
-        curve = product.download(
-            quality_bitmask="none",
-            flux_column=settings.flux_column,
-            download_dir=str(raw_dir),
+        curve = retry(
+            partial(download_product, product, uri, raw_dir, settings.flux_column),
+            uri,
+            *limits,
         )
-        if curve is None:
-            raise OSError(f"TIC {tic_id}: download of {uri} returned nothing")
         rows.append(
             {
                 "tic_id": tic_id,
@@ -459,10 +571,16 @@ def fetch_tce_table(
     with ThreadPoolExecutor(settings.tce_max_workers) as pool:
         jobs = [
             pool.submit(
-                download_file,
+                retry,
+                partial(
+                    download_file,
+                    url,
+                    index.parent / url.rsplit("/", 1)[1],
+                    settings.timeout_s,
+                ),
                 url,
-                index.parent / url.rsplit("/", 1)[1],
-                settings.timeout_s,
+                settings.attempts,
+                settings.retry_wait_s,
             )
             for url in urls
         ]

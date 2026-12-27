@@ -169,3 +169,58 @@ def test_tce_listing_reading_and_fetching(tmp_path, monkeypatch, config):
     assert table["search"].tolist() == ["s0001-s0009", "s0002-s0002"]
     assert len(sources) == 3 and all(path.exists() for _, path in sources)
     assert len(download.read_tce_file(tmp_path / names[1], [2])) == 1
+
+
+def test_retry_repeats_network_errors_only(monkeypatch):
+    waits = []
+    monkeypatch.setattr(download.time, "sleep", waits.append)
+    results = iter([OSError("refused"), OSError("refused"), "done"])
+
+    def action():
+        result = next(results)
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    assert download.retry(action, "x", 3, 10) == "done"
+    assert waits == [10, 20]
+
+    def broken():
+        raise KeyError("bug")
+
+    with pytest.raises(KeyError):
+        download.retry(broken, "x", 3, 10)
+
+    def refused():
+        raise OSError("refused")
+
+    with pytest.raises(OSError, match="refused"):
+        download.retry(refused, "x", 2, 10)
+
+
+def test_sessions_get_a_time_limit(monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        download.HTTPAdapter, "send", lambda self, r, *a, **k: seen.append(k["timeout"])
+    )
+    session = download.Session()
+    download.limit_waiting_time([session], 7)
+    adapter = session.get_adapter("https://mast.stsci.edu")
+    assert isinstance(adapter, download.TimeoutAdapter)
+    adapter.send(None, timeout=None)
+    adapter.send(None, timeout=3)
+    assert seen == [7, 3]
+
+
+def test_download_product_deletes_incomplete_file(tmp_path):
+    path = tmp_path / "mastDownload" / "TESS" / "a" / "a_lc.fits"
+    path.parent.mkdir(parents=True)
+    path.write_text("half")
+
+    class Broken:
+        def download(self, **options):
+            raise download.LightkurveError("corrupt")
+
+    with pytest.raises(download.LightkurveError):
+        download.download_product(Broken(), "mast:x/a_lc.fits", tmp_path, "f")
+    assert not path.exists()

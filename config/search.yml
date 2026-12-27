@@ -15,7 +15,9 @@ download:
   search_cadence_s: 120       # 20 s products are saved but not searched twice
   max_workers: 5              # MAST queries and light curves
   tce_max_workers: 2          # archive.stsci.edu refuses many connections
-  timeout_s: 120              # for direct HTTP downloads
+  timeout_s: 120              # limit without any answer from an archive
+  attempts: 6                 # per light curve search or download
+  retry_wait_s: 60            # multiplied by the attempt number
   toi_url: "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"
   tce_index_url: "https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html"
   archive_root_url: "https://archive.stsci.edu"
