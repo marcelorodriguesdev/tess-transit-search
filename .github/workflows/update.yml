@@ -1,0 +1,106 @@
+name: Update with new sectors
+
+on:
+  workflow_dispatch:
+  # uncomment to enable the weekly schedule only after reviewing the first manual run
+  # schedule:
+  #   - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency: update
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TESS_SEARCH_PROFILE: ci
+    outputs:
+      pull_request: ${{ steps.open.outputs.pull_request }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Search stars with new sectors
+        run: python -m src.run_all --incremental
+      - name: Open a pull request with the changes
+        id: open
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new sectors. Nothing to review."
+            exit 0
+          fi
+          day="$(date -u +%F)"
+          branch="update/${day}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "${branch}"
+          git add results data/manifest.json references/access_log.csv
+          git commit -m "Update detections with new sectors (${day})"
+          git push origin "${branch}"
+          {
+            echo "New SPOC sectors were analyzed with the reduced CI grid"
+            echo "(\`TESS_SEARCH_PROFILE=ci\`). Rerun \`python -m src.run_all\` locally"
+            echo "with the production grid before drawing conclusions."
+            echo
+            echo "New signals are candidates that need follow-up."
+            echo
+            echo "Detection changes:"
+            echo
+            echo '```csv'
+            cat "$(ls results/diffs/detections_*.csv | tail -n 1)"
+            echo '```'
+          } > "${RUNNER_TEMP}/body.md"
+          url="$(gh pr create --base main --head "${branch}" \
+            --title "Update detections (${day})" --body-file "${RUNNER_TEMP}/body.md")"
+          echo "pull_request=${url}" >> "${GITHUB_OUTPUT}"
+
+  publish:
+    needs: analyze
+    if: needs.analyze.outputs.pull_request != ''
+    runs-on: ubuntu-latest
+    # This job waits for the reviewers of the environment.
+    environment: publication
+    permissions:
+      contents: write
+      pull-requests: read
+    concurrency: gh-pages
+    steps:
+      - name: Stop unless the pull request is merged
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PULL_REQUEST: ${{ needs.analyze.outputs.pull_request }}
+        run: |
+          set -euo pipefail
+          state="$(gh pr view "${PULL_REQUEST}" --json state --jq .state)"
+          if [ "${state}" != "MERGED" ]; then
+            echo "::error::Merge ${PULL_REQUEST} before approving. State: ${state}"
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+          path: site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
