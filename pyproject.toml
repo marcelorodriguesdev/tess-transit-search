@@ -1,0 +1,19 @@
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = ["data", "site/_site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "D", "ANN", "T20", "BLE", "S110"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "ANN"]
+"notebooks/*" = ["D", "ANN", "T20"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:.*tpfmodel submodule.*:UserWarning"]

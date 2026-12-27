@@ -1,0 +1,15 @@
+# Direct dependencies. Regenerate requirements.txt with:
+#   uv pip compile --universal --python-version 3.12 requirements.in -o requirements.txt
+lightkurve
+astropy
+astroquery
+numpy
+pandas
+matplotlib
+scipy
+plotly
+pyyaml
+certifi
+ruff
+pytest
+jupyter
