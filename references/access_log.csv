@@ -1,0 +1,155 @@
+url,access_date,excerpt_used,status
+https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv,2026-12-27,"TOI table: TIC ID, TOI, TESS Disposition, TFOPWG Disposition, TESS Mag, Source, Epoch (BJD), Period (days), Duration (hours), Depth (ppm), Stellar Radius (R_Sun), Stellar Mass (M_Sun), Sectors, Date TOI Updated (UTC), Date Modified",verified
+https://mast.stsci.edu/api/v0/invoke,2026-12-27,SPOC sector lists for the target selection and light-curve search,verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018234235059-s0002-0000000009033144-0121-s_lc.fits,2026-12-27,"SPOC light curve, TIC 9033144, sector 2",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020238165205-s0029-0000000009033144-0193-s_lc.fits,2026-12-27,"SPOC light curve, TIC 9033144, sector 29",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023237165326-s0069-0000000009033144-0264-s_lc.fits,2026-12-27,"SPOC light curve, TIC 9033144, sector 69",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025232030459-s0096-0000000009033144-0293-s_lc.fits,2026-12-27,"SPOC light curve, TIC 9033144, sector 96",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018292075959-s0004-0000000013883872-0124-s_lc.fits,2026-12-27,"SPOC light curve, TIC 13883872, sector 4",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018319095959-s0005-0000000013883872-0125-s_lc.fits,2026-12-27,"SPOC light curve, TIC 13883872, sector 5",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020294194027-s0031-0000000013883872-0198-s_lc.fits,2026-12-27,"SPOC light curve, TIC 13883872, sector 31",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020324010417-s0032-0000000013883872-0200-s_lc.fits,2026-12-27,"SPOC light curve, TIC 13883872, sector 32",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025312202959-s0098-0000000013883872-0298-s_lc.fits,2026-12-27,"SPOC light curve, TIC 13883872, sector 98",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021146024351-s0039-0000000022186226-0210-s_lc.fits,2026-12-27,"SPOC light curve, TIC 22186226, sector 39",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023153011303-s0066-0000000022186226-0260-s_lc.fits,2026-12-27,"SPOC light curve, TIC 22186226, sector 66",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025154050500-s0093-0000000022186226-0290-s_lc.fits,2026-12-27,"SPOC light curve, TIC 22186226, sector 93",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020351194500-s0033-0000000035582553-0203-s_lc.fits,2026-12-27,"SPOC light curve, TIC 35582553, sector 33",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2024353092137-s0087-0000000035582553-0284-s_lc.fits,2026-12-27,"SPOC light curve, TIC 35582553, sector 87",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023018032328-s0061-0000000080713983-0250-s_lc.fits,2026-12-27,"SPOC light curve, TIC 80713983, sector 61",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023043185947-s0062-0000000080713983-0254-s_lc.fits,2026-12-27,"SPOC light curve, TIC 80713983, sector 62",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025014115807-s0088-0000000080713983-0285-s_lc.fits,2026-12-27,"SPOC light curve, TIC 80713983, sector 88",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025042113628-s0089-0000000080713983-0286-s_lc.fits,2026-12-27,"SPOC light curve, TIC 80713983, sector 89",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021118034608-s0038-0000000125739286-0209-a_fast-lc.fits,2026-12-27,"SPOC light curve, TIC 125739286, sector 38",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021118034608-s0038-0000000125739286-0209-s_lc.fits,2026-12-27,"SPOC light curve, TIC 125739286, sector 38",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026086090000-s0102-0000000125739286-0304-a_fast-lc.fits,2026-12-27,"SPOC light curve, TIC 125739286, sector 102",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026086090000-s0102-0000000125739286-0304-s_lc.fits,2026-12-27,"SPOC light curve, TIC 125739286, sector 102",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023018032328-s0061-0000000126864892-0250-s_lc.fits,2026-12-27,"SPOC light curve, TIC 126864892, sector 61",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025014115807-s0088-0000000126864892-0285-s_lc.fits,2026-12-27,"SPOC light curve, TIC 126864892, sector 88",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026250081459-s0108-0000000126864892-0310-s_lc.fits,2026-12-27,"SPOC light curve, TIC 126864892, sector 108",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026277215959-s0109-0000000126864892-0311-s_lc.fits,2026-12-27,"SPOC light curve, TIC 126864892, sector 109",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023096110322-s0064-0000000130981260-0257-s_lc.fits,2026-12-27,"SPOC light curve, TIC 130981260, sector 64",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026060005000-s0101-0000000130981260-0303-s_lc.fits,2026-12-27,"SPOC light curve, TIC 130981260, sector 101",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020238165205-s0029-0000000220016044-0193-s_lc.fits,2026-12-27,"SPOC light curve, TIC 220016044, sector 29",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020266004630-s0030-0000000220016044-0195-s_lc.fits,2026-12-27,"SPOC light curve, TIC 220016044, sector 30",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023237165326-s0069-0000000220016044-0264-s_lc.fits,2026-12-27,"SPOC light curve, TIC 220016044, sector 69",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023018032328-s0061-0000000231559817-0250-s_lc.fits,2026-12-27,"SPOC light curve, TIC 231559817, sector 61",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025014115807-s0088-0000000231559817-0285-s_lc.fits,2026-12-27,"SPOC light curve, TIC 231559817, sector 88",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026277215959-s0109-0000000231559817-0311-s_lc.fits,2026-12-27,"SPOC light curve, TIC 231559817, sector 109",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020266004630-s0030-0000000248387177-0195-a_fast-lc.fits,2026-12-27,"SPOC light curve, TIC 248387177, sector 30",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020266004630-s0030-0000000248387177-0195-s_lc.fits,2026-12-27,"SPOC light curve, TIC 248387177, sector 30",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021232031932-s0042-0000000248387177-0213-s_lc.fits,2026-12-27,"SPOC light curve, TIC 248387177, sector 42",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021258175143-s0043-0000000248387177-0214-s_lc.fits,2026-12-27,"SPOC light curve, TIC 248387177, sector 43",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023263165758-s0070-0000000248387177-0265-s_lc.fits,2026-12-27,"SPOC light curve, TIC 248387177, sector 70",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025258001959-s0097-0000000248387177-0294-s_lc.fits,2026-12-27,"SPOC light curve, TIC 248387177, sector 97",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023263165758-s0070-0000000268143410-0265-s_lc.fits,2026-12-27,"SPOC light curve, TIC 268143410, sector 70",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023289093419-s0071-0000000268143410-0266-s_lc.fits,2026-12-27,"SPOC light curve, TIC 268143410, sector 71",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2022357055054-s0060-0000000274215536-0249-s_lc.fits,2026-12-27,"SPOC light curve, TIC 274215536, sector 60",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023341045131-s0073-0000000274215536-0268-s_lc.fits,2026-12-27,"SPOC light curve, TIC 274215536, sector 73",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023124020739-s0065-0000000282485660-0259-s_lc.fits,2026-12-27,"SPOC light curve, TIC 282485660, sector 65",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026111101500-s0103-0000000282485660-0305-a_fast-lc.fits,2026-12-27,"SPOC light curve, TIC 282485660, sector 103",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026111101500-s0103-0000000282485660-0305-s_lc.fits,2026-12-27,"SPOC light curve, TIC 282485660, sector 103",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023043185947-s0062-0000000315096343-0254-s_lc.fits,2026-12-27,"SPOC light curve, TIC 315096343, sector 62",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2026005125623-s0099-0000000315096343-0300-s_lc.fits,2026-12-27,"SPOC light curve, TIC 315096343, sector 99",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021014023720-s0034-0000000366631954-0204-a_fast-lc.fits,2026-12-27,"SPOC light curve, TIC 366631954, sector 34",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021014023720-s0034-0000000366631954-0204-s_lc.fits,2026-12-27,"SPOC light curve, TIC 366631954, sector 34",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021284114741-s0044-0000000366631954-0215-s_lc.fits,2026-12-27,"SPOC light curve, TIC 366631954, sector 44",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021310001228-s0045-0000000366631954-0216-s_lc.fits,2026-12-27,"SPOC light curve, TIC 366631954, sector 45",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021336043614-s0046-0000000366631954-0217-s_lc.fits,2026-12-27,"SPOC light curve, TIC 366631954, sector 46",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023315124025-s0072-0000000366631954-0267-s_lc.fits,2026-12-27,"SPOC light curve, TIC 366631954, sector 72",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020324010417-s0032-0000000434234955-0200-s_lc.fits,2026-12-27,"SPOC light curve, TIC 434234955, sector 32",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021258175143-s0043-0000000434234955-0214-s_lc.fits,2026-12-27,"SPOC light curve, TIC 434234955, sector 43",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2021284114741-s0044-0000000434234955-0215-s_lc.fits,2026-12-27,"SPOC light curve, TIC 434234955, sector 44",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2024196212429-s0081-0000000436166416-0276-s_lc.fits,2026-12-27,"SPOC light curve, TIC 436166416, sector 81",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2024223182411-s0082-0000000436166416-0278-s_lc.fits,2026-12-27,"SPOC light curve, TIC 436166416, sector 82",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2020212050318-s0028-0000000439366538-0190-s_lc.fits,2026-12-27,"SPOC light curve, TIC 439366538, sector 28",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2025127075000-s0092-0000000439366538-0289-s_lc.fits,2026-12-27,"SPOC light curve, TIC 439366538, sector 92",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023289093419-s0071-0000000456971986-0266-s_lc.fits,2026-12-27,"SPOC light curve, TIC 456971986, sector 71",verified
+https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2023315124025-s0072-0000000456971986-0267-s_lc.fits,2026-12-27,"SPOC light curve, TIC 456971986, sector 72",verified
+https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0002_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0003_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0006_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0009_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0013_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0036_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0039_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0046_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0065_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0069_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0092_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018206190142-s0001-s0096_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018235142541-s0002-s0002_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018235142541-s0002-s0072_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018292093539-s0004-s0004_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2018319112538-s0005-s0005_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2019199201929-s0014-s0041_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2019199201929-s0014-s0050_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2019199201929-s0014-s0055_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2019199201929-s0014-s0060_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2019199201929-s0014-s0078_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2019199201929-s0014-s0086_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2020213081515-s0028-s0028_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2020239173514-s0029-s0029_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2020267090513-s0030-s0030_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2020296001112-s0031-s0031_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2020325171311-s0032-s0032_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2020353052510-s0033-s0033_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021014055109-s0034-s0034_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021119082105-s0038-s0038_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021147062104-s0039-s0039_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021233042500-s0042-s0042_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021233042500-s0042-s0043_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021233042500-s0042-s0046_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021259155059-s0043-s0043_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021285162058-s0044-s0044_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021311000057-s0045-s0045_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2021337012456-s0046-s0046_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2022357093041-s0060-s0060_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023018070040-s0061-s0061_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023043222439-s0062-s0062_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023096143437-s0064-s0064_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023124053436-s0065-s0065_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023153040035-s0066-s0066_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023237202031-s0069-s0069_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023263202030-s0070-s0070_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023289124029-s0071-s0071_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023315161428-s0072-s0072_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2023341070027-s0073-s0073_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2024197010539-s0081-s0081_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2024223211538-s0082-s0082_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2024353124933-s0087-s0087_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2025014152932-s0088-s0088_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2025042150931-s0089-s0089_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2025127110927-s0092-s0092_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2025154082526-s0093-s0093_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2025232062523-s0096-s0096_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2025258033922-s0097-s0097_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2025312234920-s0098-s0098_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2026005143517-s0099-s0099_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2026060041115-s0101-s0101_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2026086122114-s0102-s0102_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2026111123513-s0103-s0103_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2026250113507-s0108-s0108_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://archive.stsci.edu/missions/tess/catalogs/tce/tess2026278012106-s0109-s0109_dvr-tcestats.csv,2026-12-27,"TCE statistics: period, epoch, duration, depth",verified
+https://exofop.ipac.caltech.edu/tess/,2026-12-27,Acknowledgement text requested by ExoFOP,verified
+https://archive.stsci.edu/publishing/data-use,2026-12-27,"MAST data use policy: most data in the public domain, CC0",verified
+https://archive.stsci.edu/publishing/mission-acknowledgements,2026-12-27,Acknowledgement text for TESS,verified
+https://archive.stsci.edu/missions-and-data/tess,2026-12-27,"TESS mission page, linked from the README",verified
+https://docs.astropy.org/en/stable/timeseries/bls.html,2026-12-27,Box Least Squares documentation,verified
+https://ascl.net/1812.013,2026-12-27,"Lightkurve record: title, authors, identifier",verified
+https://lightkurve.github.io/lightkurve/about/citing.html,2026-12-27,Citation request of Lightkurve,verified
+https://raw.githubusercontent.com/quarto-dev/quarto-actions/main/publish/README.md,2026-12-27,Settings of the publish action,verified
+https://quarto.org/docs/publishing/github-pages.html,2026-12-27,Publishing to GitHub Pages,verified
+https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments,2026-12-27,Required reviewers of an environment,verified
+https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository,2026-12-27,Setting that lets GitHub Actions create pull requests,verified
+https://doi.org/10.1051/0004-6361:20020802,2026-12-27,Bibliographic record: Kovács et al. (2002),verified
+https://doi.org/10.1117/1.JATIS.1.1.014003,2026-12-27,Bibliographic record: Ricker et al. (2014),verified
+https://doi.org/10.3847/1538-4357/ac7c74,2026-12-27,Bibliographic record: The Astropy Collaboration et al. (2022),verified
+https://doi.org/10.1117/12.2233418,2026-12-27,Bibliographic record: Jenkins et al. (2016),verified
+https://doi.org/10.17909/T9-NMC8-F686,2026-12-27,Bibliographic record: TESS Team (2021),verified
+https://doi.org/10.26134/EXOFOP5,2026-12-27,Bibliographic record: NExScI (2022),verified
+https://doi.org/10.3847/1538-4365/abefe1,2026-12-27,Bibliographic record: Guerrero et al. (2021),verified
+https://doi.org/10.1051/0004-6361/201834672,2026-12-27,Bibliographic record: Hippke and Heller (2019),verified
+https://doi.org/10.3847/1538-3881/aafc33,2026-12-27,Bibliographic record: Ginsburg et al. (2019),verified
+https://heasarc.gsfc.nasa.gov/docs/tess/citations.html,2026-12-27,None; the page is not used in this project,unverified: HTTP 404
+https://ui.adsabs.harvard.edu/abs/2018ascl.soft12013L/abstract,2026-12-27,None; the ASCL record is used instead,"unverified: HTTP 301, content not read"
