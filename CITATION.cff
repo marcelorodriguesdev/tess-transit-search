@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "TESS transit search: an independent search for transit-like signals in SPOC light curves"
+authors:
+  - family-names: "[FAMILY NAME]"
+    given-names: "[GIVEN NAMES]"
+    orcid: "https://orcid.org/0000-0000-0000-0000" # placeholder
+version: "0.0.0" # placeholder
+date-released: "1970-01-01" # placeholder
+license: MIT
+repository-code: "https://github.com/USER/REPO" # placeholder
