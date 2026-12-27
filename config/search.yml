@@ -1,0 +1,85 @@
+# Every analysis constant lives here. Units are in the key names or comments.
+random_seed: 20261227
+
+selection:
+  tess_mag_max: 12.0          # strict upper limit on "TESS Mag"
+  min_spoc_sectors: 2         # distinct sectors with a SPOC light curve
+  max_spoc_sectors: 5         # compute limit, not a science criterion
+  cadence_s: 120              # cadence used to count sectors
+  n_targets: 20
+
+download:
+  mission: TESS
+  author: SPOC
+  flux_column: pdcsap_flux
+  search_cadence_s: 120       # 20 s products are saved but not searched twice
+  max_workers: 5
+  timeout_s: 120              # for direct HTTP downloads
+  toi_url: "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"
+  tce_index_url: "https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html"
+  archive_root_url: "https://archive.stsci.edu"
+
+preprocess:
+  flatten_window_days: 1.5    # Savitzky-Golay window
+  flatten_polyorder: 2
+  flatten_niters: 3
+  flatten_sigma: 3.0
+  gap_days: 0.5               # a longer gap starts a new segment
+  edge_trim_days: 0.2         # removed at both ends of each segment
+  outlier_sigma_upper: 5.0    # only upward outliers are clipped
+  bin_minutes: 10.0
+  mask_width_factor: 1.5      # masked width in units of the transit duration
+
+search:
+  period_min_days: 0.5
+  period_max_days: 13.0
+  durations_hours: [1.0, 1.5, 2.5, 4.0, 6.0]
+  grid_duration_days: 0.1     # duration that sets the period spacing
+  grid_oversampling: 2.0
+  bls_phase_oversample: 5
+  refine_half_width_steps: 5
+  refine_points: 200
+  sde_trend_window: 1001      # trial periods in the running median
+  sde_threshold: 7.0
+  snr_threshold: 7.1
+  min_transits: 2
+  max_signals_per_target: 4
+  min_transit_coverage: 0.5   # fraction of expected in-transit points
+  baseline_width_durations: 3.0
+  n_workers: 5
+
+crossmatch:
+  period_tolerance_relative: 0.005
+  epoch_tolerance_durations: 1.0
+  period_ratios: [1.0, 0.5, 2.0, 0.3333333333, 3.0]
+
+injection:
+  period_edges_days: [0.5, 1.5, 4.0, 8.0, 13.0]
+  depth_edges_ppm: [100, 200, 400, 800, 1600, 3200]
+  duration_range_hours: [1.5, 4.0]
+  max_duty_cycle: 0.15        # duration never exceeds this fraction of the period
+  ingress_fraction: 0.15      # ingress time / total duration
+  n_per_cell: 20
+  confidence_z: 1.96          # Wilson interval
+  detection_limit_completeness: 0.5
+
+vetting:
+  odd_even_max_sigma: 3.0
+  secondary_max_sigma: 3.0
+  secondary_phase: 0.5
+  min_transits: 3
+  duration_ratio_min: 0.1     # observed / longest circular-orbit duration
+  duration_ratio_max: 1.5
+  per_transit_snr_min_median: 1.0
+  max_single_transit_share: 0.5
+  folded_bins: 200
+
+# Applied only when TESS_SEARCH_PROFILE=ci. Production values stay above.
+profiles:
+  ci:
+    search:
+      period_min_days: 1.0
+      period_max_days: 10.0
+      grid_oversampling: 1.0
+      max_signals_per_target: 2
+      n_workers: 2
