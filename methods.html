@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Methods – TESS transit search</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">TESS transit search</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./search.html"> 
+<span class="menu-text">Search</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./candidates.html"> 
+<span class="menu-text">Candidates</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./methods.html" aria-current="page"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#target-selection" id="toc-target-selection" class="nav-link active" data-scroll-target="#target-selection">Target selection</a></li>
+  <li><a href="#data-and-preprocessing" id="toc-data-and-preprocessing" class="nav-link" data-scroll-target="#data-and-preprocessing">Data and preprocessing</a></li>
+  <li><a href="#search-and-detection-statistic" id="toc-search-and-detection-statistic" class="nav-link" data-scroll-target="#search-and-detection-statistic">Search and detection statistic</a></li>
+  <li><a href="#cross-match" id="toc-cross-match" class="nav-link" data-scroll-target="#cross-match">Cross-match</a></li>
+  <li><a href="#injection-recovery" id="toc-injection-recovery" class="nav-link" data-scroll-target="#injection-recovery">Injection-recovery</a></li>
+  <li><a href="#vetting" id="toc-vetting" class="nav-link" data-scroll-target="#vetting">Vetting</a></li>
+  <li><a href="#seed-and-software" id="toc-seed-and-software" class="nav-link" data-scroll-target="#seed-and-software">Seed and software</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Methods</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The tables on this page are read from <code>config/search.yml</code> when the site is built.</p>
+<section id="target-selection" class="level2">
+<h2 class="anchored" data-anchor-id="target-selection">Target selection</h2>
+<p>The source is the ExoFOP table of TESS Objects of Interest (Exoplanet Follow-up Observing Program, 2026). Guerrero et al.&nbsp;(2021) describe that catalog. Stars brighter than the magnitude limit are put in a random order with a fixed seed. MAST is then queried for each star in that order. The first 20 stars with an accepted number of SPOC sectors form the target list.</p>
+<p>The upper limit on the number of sectors only bounds the computing time. It biases the sample against stars near the ecliptic poles, which TESS observes most often.</p>
+<div id="cell-selection" class="cell" data-execution_count="2">
+<div id="selection" class="cell-output cell-output-display" data-execution_count="2">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Selection rule</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Parameter
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>tess_mag_max</td>
+<td>12.0</td>
+</tr>
+<tr class="even">
+<td>min_spoc_sectors</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>max_spoc_sectors</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>cadence_s</td>
+<td>120</td>
+</tr>
+<tr class="odd">
+<td>n_targets</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="cell-targets" class="cell" data-execution_count="3">
+<div id="targets" class="cell-output cell-output-display" data-execution_count="3">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Target list</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+tic_id
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+first_toi
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+tess_mag
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+stellar_radius_rsun
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+stellar_mass_msun
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+n_spoc_sectors
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+spoc_sectors
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>439366538</td>
+<td>2374.01</td>
+<td>11.2057</td>
+<td>0.8</td>
+<td>0.773</td>
+<td>2</td>
+<td>28 92</td>
+</tr>
+<tr class="even">
+<td>130981260</td>
+<td>4177.01</td>
+<td>10.1793</td>
+<td>2.13</td>
+<td>1.55</td>
+<td>2</td>
+<td>64 101</td>
+</tr>
+<tr class="odd">
+<td>126864892</td>
+<td>4212.01</td>
+<td>11.974</td>
+<td>not available</td>
+<td>not available</td>
+<td>4</td>
+<td>61 88 108 109</td>
+</tr>
+<tr class="even">
+<td>315096343</td>
+<td>2978.01</td>
+<td>11.6687</td>
+<td>1.88</td>
+<td>1.02</td>
+<td>2</td>
+<td>62 99</td>
+</tr>
+<tr class="odd">
+<td>9033144</td>
+<td>367.01</td>
+<td>9.74346</td>
+<td>1.2</td>
+<td>1.09</td>
+<td>4</td>
+<td>2 29 69 96</td>
+</tr>
+<tr class="even">
+<td>35582553</td>
+<td>649.01</td>
+<td>10.0461</td>
+<td>2.43</td>
+<td>1.454</td>
+<td>2</td>
+<td>33 87</td>
+</tr>
+<tr class="odd">
+<td>220016044</td>
+<td>357.01</td>
+<td>10.3987</td>
+<td>2.54649996757507</td>
+<td>1.24</td>
+<td>3</td>
+<td>29 30 69</td>
+</tr>
+<tr class="even">
+<td>282485660</td>
+<td>5005.01</td>
+<td>11.13</td>
+<td>0.97</td>
+<td>1.05</td>
+<td>2</td>
+<td>65 103</td>
+</tr>
+<tr class="odd">
+<td>456971986</td>
+<td>5457.01</td>
+<td>11.7207</td>
+<td>1.66</td>
+<td>1.369</td>
+<td>2</td>
+<td>71 72</td>
+</tr>
+<tr class="even">
+<td>22186226</td>
+<td>4385.01</td>
+<td>10.6163</td>
+<td>2.76396989822388</td>
+<td>1.48</td>
+<td>3</td>
+<td>39 66 93</td>
+</tr>
+<tr class="odd">
+<td>436166416</td>
+<td>4497.01</td>
+<td>10.3544</td>
+<td>1.75</td>
+<td>1.6</td>
+<td>2</td>
+<td>81 82</td>
+</tr>
+<tr class="even">
+<td>366631954</td>
+<td>5068.01</td>
+<td>11.1704</td>
+<td>0.79</td>
+<td>0.878</td>
+<td>5</td>
+<td>34 44 45 46 72</td>
+</tr>
+<tr class="odd">
+<td>125739286</td>
+<td>1934.01</td>
+<td>10.5288</td>
+<td>1.71</td>
+<td>1.34</td>
+<td>2</td>
+<td>38 102</td>
+</tr>
+<tr class="even">
+<td>274215536</td>
+<td>1701.01</td>
+<td>10.9263</td>
+<td>0.878957986831665</td>
+<td>0.747</td>
+<td>2</td>
+<td>60 73</td>
+</tr>
+<tr class="odd">
+<td>248387177</td>
+<td>2425.01</td>
+<td>11.2415</td>
+<td>0.78</td>
+<td>0.89</td>
+<td>5</td>
+<td>30 42 43 70 97</td>
+</tr>
+<tr class="even">
+<td>13883872</td>
+<td>4322.01</td>
+<td>10.162</td>
+<td>1.20530998706818</td>
+<td>1.08</td>
+<td>5</td>
+<td>4 5 31 32 98</td>
+</tr>
+<tr class="odd">
+<td>268143410</td>
+<td>5536.01</td>
+<td>10.4756</td>
+<td>3.22</td>
+<td>1.36</td>
+<td>2</td>
+<td>70 71</td>
+</tr>
+<tr class="even">
+<td>434234955</td>
+<td>944.01</td>
+<td>11.3818</td>
+<td>3.6</td>
+<td>1.54</td>
+<td>3</td>
+<td>32 43 44</td>
+</tr>
+<tr class="odd">
+<td>80713983</td>
+<td>2888.01</td>
+<td>11.1893</td>
+<td>not available</td>
+<td>not available</td>
+<td>4</td>
+<td>61 62 88 89</td>
+</tr>
+<tr class="even">
+<td>231559817</td>
+<td>4836.01</td>
+<td>11.031</td>
+<td>2.07</td>
+<td>not available</td>
+<td>3</td>
+<td>61 88 109</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="data-and-preprocessing" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-preprocessing">Data and preprocessing</h2>
+<p>TESS is described by Ricker et al.&nbsp;(2014) and the SPOC pipeline by Jenkins et al. (2016). All SPOC light curves (TESS Team, 2021) of each star are downloaded with Lightkurve (Lightkurve Collaboration et al., 2018) and Astroquery (Ginsburg et al., 2019). The search uses the PDCSAP flux at 120 s cadence. The 20 s products are saved but not searched, because they contain the same photons.</p>
+<ol type="1">
+<li>Keep cadences with quality flag 0 and finite flux.</li>
+<li>Divide each sector by its median.</li>
+<li>Remove slow trends with a Savitzky-Golay filter (Lightkurve <code>flatten</code>).</li>
+<li>Remove the edges of each continuous segment and upward outliers.</li>
+<li>Average the flux in bins.</li>
+</ol>
+<p>The search has two passes. Pass 1 uses no mask. Pass 2 repeats the detrending with the signals of pass 1 masked, so that the filter does not remove them. No catalog ephemeris enters the search.</p>
+<div id="cell-preprocess" class="cell" data-execution_count="4">
+<div id="preprocess" class="cell-output cell-output-display" data-execution_count="4">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Preprocessing settings</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Parameter
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>flatten_window_days</td>
+<td>1.5</td>
+</tr>
+<tr class="even">
+<td>flatten_polyorder</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>flatten_niters</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>flatten_sigma</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<td>gap_days</td>
+<td>0.5</td>
+</tr>
+<tr class="even">
+<td>edge_trim_days</td>
+<td>0.2</td>
+</tr>
+<tr class="odd">
+<td>outlier_sigma_upper</td>
+<td>5.0</td>
+</tr>
+<tr class="even">
+<td>bin_minutes</td>
+<td>10.0</td>
+</tr>
+<tr class="odd">
+<td>mask_width_factor</td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="search-and-detection-statistic" class="level2">
+<h2 class="anchored" data-anchor-id="search-and-detection-statistic">Search and detection statistic</h2>
+<p>The search uses the Box Least Squares method (Kovács et al., 2002) in Astropy (The Astropy Collaboration et al., 2022). The detection statistic is the <strong>signal detection efficiency (SDE)</strong>. A running median removes the trend of the periodogram with period. The SDE is the peak height above the mean of the residual, in units of its standard deviation.</p>
+<p>A detection must also exceed a signal-to-noise ratio (SNR) limit and a minimum number of transits. The SNR is the mean depth divided by its uncertainty. The uncertainty comes from the out-of-transit scatter averaged over one transit duration, so it includes correlated noise on that time scale.</p>
+<p>The strongest signal is removed and the search is repeated, up to the limit below.</p>
+<div id="cell-search" class="cell" data-execution_count="5">
+<div id="search" class="cell-output cell-output-display" data-execution_count="5">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Search grid and thresholds</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Parameter
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>period_min_days</td>
+<td>0.5</td>
+</tr>
+<tr class="even">
+<td>period_max_days</td>
+<td>13.0</td>
+</tr>
+<tr class="odd">
+<td>durations_hours</td>
+<td>[1.0, 1.5, 2.5, 4.0, 6.0]</td>
+</tr>
+<tr class="even">
+<td>grid_duration_days</td>
+<td>0.1</td>
+</tr>
+<tr class="odd">
+<td>grid_oversampling</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<td>bls_phase_oversample</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>refine_half_width_steps</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>refine_points</td>
+<td>200</td>
+</tr>
+<tr class="odd">
+<td>sde_trend_window</td>
+<td>1001</td>
+</tr>
+<tr class="even">
+<td>sde_threshold</td>
+<td>7.0</td>
+</tr>
+<tr class="odd">
+<td>snr_threshold</td>
+<td>7.1</td>
+</tr>
+<tr class="even">
+<td>min_transits</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>max_signals_per_target</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>min_transit_coverage</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<td>baseline_width_durations</td>
+<td>3.0</td>
+</tr>
+<tr class="even">
+<td>n_workers</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="cross-match" class="level2">
+<h2 class="anchored" data-anchor-id="cross-match">Cross-match</h2>
+<p>A detection matches a catalog signal when the period agrees within the relative tolerance, or within that tolerance of a listed ratio, and the predicted transit times agree within the epoch tolerance. The epoch tolerance is in units of the longer transit duration. The TOI list is tested first and the TCE list second. The TCE list joins the single-sector files of the observed sectors with every multi-sector file that covers them.</p>
+<p>The ratios 1/4 and 1/5 were added after a trial run. The trial detected a signal at one fifth of the 50.69-day period of TOI-2425.01 and labeled it new. The search stops at 13 days, so it can find such a planet only at a fraction of its period. More ratios also raise the probability of a chance match.</p>
+<div id="cell-crossmatch" class="cell" data-execution_count="6">
+<div id="crossmatch" class="cell-output cell-output-display" data-execution_count="6">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Cross-match tolerances</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Parameter
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>period_tolerance_relative</td>
+<td>0.005</td>
+</tr>
+<tr class="even">
+<td>epoch_tolerance_durations</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>period_ratios</td>
+<td>[1.0, 0.5, 2.0, 0.3333333333, 3.0, 0.25, 0.2]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="injection-recovery" class="level2">
+<h2 class="anchored" data-anchor-id="injection-recovery">Injection-recovery</h2>
+<p>Trapezoidal transits are multiplied into the light curves before detrending. Signals already detected are removed first. Period and depth are log-uniform inside each cell, and duration and phase are uniform. The complete two-pass search then runs. An injection counts as recovered when the strongest signal passes the thresholds and matches the injected period (ratio 1) and epoch.</p>
+<div id="cell-injection" class="cell" data-execution_count="7">
+<div id="injection" class="cell-output cell-output-display" data-execution_count="7">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Injection settings</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Parameter
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>period_edges_days</td>
+<td>[0.5, 1.5, 4.0, 8.0, 13.0]</td>
+</tr>
+<tr class="even">
+<td>depth_edges_ppm</td>
+<td>[100, 200, 400, 800, 1600, 3200]</td>
+</tr>
+<tr class="odd">
+<td>duration_range_hours</td>
+<td>[1.5, 4.0]</td>
+</tr>
+<tr class="even">
+<td>max_duty_cycle</td>
+<td>0.15</td>
+</tr>
+<tr class="odd">
+<td>ingress_fraction</td>
+<td>0.15</td>
+</tr>
+<tr class="even">
+<td>n_per_cell</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>confidence_z</td>
+<td>1.96</td>
+</tr>
+<tr class="even">
+<td>detection_limit_completeness</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="vetting" class="level2">
+<h2 class="anchored" data-anchor-id="vetting">Vetting</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Odd/even</td>
+<td>Odd and even transits have consistent depths</td>
+</tr>
+<tr class="even">
+<td>Secondary eclipse</td>
+<td>No significant dip at phase 0.5</td>
+</tr>
+<tr class="odd">
+<td>Transit count</td>
+<td>Enough transits were observed</td>
+</tr>
+<tr class="even">
+<td>Duration consistency</td>
+<td>The duration suits a circular orbit around the star</td>
+</tr>
+<tr class="odd">
+<td>Per-transit SNR</td>
+<td>Several transits contribute to the signal</td>
+</tr>
+</tbody>
+</table>
+<p>The secondary check examines only phase 0.5. It misses secondary eclipses of eccentric binaries. The project does not examine pixel data, so it cannot exclude contamination by nearby stars.</p>
+<div id="cell-vetting" class="cell" data-execution_count="8">
+<div id="vetting" class="cell-output cell-output-display" data-execution_count="8">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Vetting limits</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Parameter
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>odd_even_max_sigma</td>
+<td>3.0</td>
+</tr>
+<tr class="even">
+<td>secondary_max_sigma</td>
+<td>3.0</td>
+</tr>
+<tr class="odd">
+<td>secondary_phase</td>
+<td>0.5</td>
+</tr>
+<tr class="even">
+<td>min_transits</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>duration_ratio_min</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>duration_ratio_max</td>
+<td>1.5</td>
+</tr>
+<tr class="odd">
+<td>per_transit_snr_min_median</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>max_single_transit_share</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<td>folded_bins</td>
+<td>200</td>
+</tr>
+<tr class="even">
+<td>variability_duty_cycle</td>
+<td>0.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="seed-and-software" class="level2">
+<h2 class="anchored" data-anchor-id="seed-and-software">Seed and software</h2>
+<div id="cell-versions" class="cell" data-execution_count="9">
+<div id="versions" class="cell-output cell-output-display cell-output-markdown" data-execution_count="9">
+<p>Random seed: <strong>20261227</strong>. It controls the target order and the injections.</p>
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th>Software</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>python</td>
+<td>3.12.16</td>
+</tr>
+<tr class="even">
+<td>lightkurve</td>
+<td>2.6.0</td>
+</tr>
+<tr class="odd">
+<td>astropy</td>
+<td>8.0.3</td>
+</tr>
+<tr class="even">
+<td>astroquery</td>
+<td>0.4.12</td>
+</tr>
+<tr class="odd">
+<td>numpy</td>
+<td>2.5.5</td>
+</tr>
+<tr class="even">
+<td>pandas</td>
+<td>2.3.3</td>
+</tr>
+<tr class="odd">
+<td>scipy</td>
+<td>1.18.1</td>
+</tr>
+<tr class="even">
+<td>matplotlib</td>
+<td>3.11.2</td>
+</tr>
+<tr class="odd">
+<td>plotly</td>
+<td>7.3.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+document.querySelectorAll("table.sortable").forEach((table) => {
+  const heads = [...table.querySelectorAll("thead th")];
+  heads.forEach((head, column) => {
+    head.querySelector("button").addEventListener("click", () => {
+      const ascending = head.getAttribute("aria-sort") !== "ascending";
+      heads.forEach((other) => other.removeAttribute("aria-sort"));
+      head.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      const body = table.tBodies[0];
+      const text = (row) => row.cells[column].textContent.trim();
+      const compare = (a, b) => {
+        const [x, y] = [text(a), text(b)];
+        const numeric = x !== "" && y !== "" && !isNaN(x) && !isNaN(y);
+        return numeric ? x - y : x.localeCompare(y);
+      };
+      const rows = [...body.rows].sort(compare);
+      if (!ascending) rows.reverse();
+      body.append(...rows);
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/marcelorodriguesdev\.github\.io\/tess-transit-search\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Independent analysis. Detections are candidates, not confirmed planets.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

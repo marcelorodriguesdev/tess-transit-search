@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Search results – TESS transit search</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script>
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+</script>
+<script type="module">import "https://cdn.plot.ly/plotly-4.4.0.min"</script>
+
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">TESS transit search</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./search.html" aria-current="page"> 
+<span class="menu-text">Search</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./candidates.html"> 
+<span class="menu-text">Candidates</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#detections" id="toc-detections" class="nav-link active" data-scroll-target="#detections">Detections</a></li>
+  <li><a href="#cross-match-summary" id="toc-cross-match-summary" class="nav-link" data-scroll-target="#cross-match-summary">Cross-match summary</a></li>
+  <li><a href="#completeness" id="toc-completeness" class="nav-link" data-scroll-target="#completeness">Completeness</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Search results</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="detections" class="level2">
+<h2 class="anchored" data-anchor-id="detections">Detections</h2>
+<p>Hover over a point for details. Drag to zoom and double-click to reset.</p>
+<div id="cell-fig-detections" class="cell" data-execution_count="2">
+<div id="fig-detections" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-detections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:460px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="8e0696e5-1fed-4588-831b-798d4d17e721" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("8e0696e5-1fed-4588-831b-798d4d17e721")) {                    Plotly.newPlot(                        "8e0696e5-1fed-4588-831b-798d4d17e721",                        [{"customdata":{"dtype":"f8","bdata":"AAAAijMwukHydwTNdbclQJJjSxgmzyBAAAAAMHY6n0F7af+XY6VIQBiu6bEP9CpAAAAA8Dc\u002fnkETodaw3KE7QEaWdkrPEzZAAAAAF\u002f3HskFGbMjSWDpAQKKwsd9UaytAAAAAALc6YUFnvRRcwYZVQGpDjielfTRAAAAAWFs6qkEFOsj4auwwQH2XGGbR9TFAAAAAnGPWsEFj4NvOqLtFQJwCcETXCy5AAAAAII8odUH6klo856tLQFi4TMwCQCtAAAAAEF\u002f\u002fuUEPI2cVCXg8QISEF2S1TiRAAAAAElzatUHaroNgI9A2QJApgMVXTzZAAAAAWIT6nUFv5QRjyQZrQJsjovSBnitAAAAAcDJYsEHd3m3HSOk\u002fQPhbYgbhWzJAAAAA0iycrUHDc0ykEvNDQJA6fJSsfyhAAAAAZBb3r0EuKt3m8+8hQBkTai2LoCJAAAAAS+bhuUGMQOU8GHI1QN+54hswHS5AAAAA\u002fGM+k0Hn\u002fssNQ3YsQOISRTNoQSBAAAAAEqWaq0H1T4\u002fuitskQM6+7yjYBilA","shape":"17, 3"},"hovertemplate":"TIC %{customdata[0]}\u003cbr\u003ePeriod %{x:.5f} d\u003cbr\u003eDepth %{y:.0f} ppm\u003cbr\u003eSNR %{customdata[1]:.1f}\u003cbr\u003eSDE %{customdata[2]:.1f}","marker":{"color":"#257de0","line":{"color":"white","width":1.5},"size":11,"symbol":"circle"},"mode":"markers","name":"matches a known TOI (17)","x":{"dtype":"f8","bdata":"NV4aLCRBEUATeAM554oNQMOPyk3nyQJA6BUH4ClmEUDQavfkOdwSQNC0MkJaE+4\u002fTKm0B+I7GUBpuR33QW8iQDSh\u002fR7xywxAzDW2QKLyEkARwMf0YwsSQKU211+\u002fWPU\u002fQ5Wm4QxHJEAM1H0IODIJQGEretlYPBhAckxLMgLgEEC6mS2AAWsUQA=="},"y":{"dtype":"f8","bdata":"m\u002fjtkDrnw0B+u3R+NgmyQJVheC5cyapA6Kn5sZV0okBAzTuD+rapQOeDPbFkYYBAep+kaH3GrkCNrJSGi+mjQP1ce3epcLpAdJBPj0ygkEC2nol\u002fD4PDQJvruHJ+k59AjoQiVXqro0CTphjkOeuAQNbOe6fdCp1AwQ3x\u002fqTMvkCiLchkUaimQA=="},"type":"scatter"},{"customdata":{"dtype":"f8","bdata":"AAAA8Dc\u002fnkHiSuwmApweQB3Oe\u002fSWaRxAAAAAEF\u002f\u002fuUF0SZUcj5YfQNIxExfA8h1A","shape":"2, 3"},"hovertemplate":"TIC %{customdata[0]}\u003cbr\u003ePeriod %{x:.5f} d\u003cbr\u003eDepth %{y:.0f} ppm\u003cbr\u003eSNR %{customdata[1]:.1f}\u003cbr\u003eSDE %{customdata[2]:.1f}","marker":{"color":"#f47230","line":{"color":"white","width":1.5},"size":11,"symbol":"square"},"mode":"markers","name":"matches a known TCE (2)","x":{"dtype":"f8","bdata":"JkpYZmi68j9hz0KptErlPw=="},"y":{"dtype":"f8","bdata":"2JjpWo0wd0DCzsxKxfKHQA=="},"type":"scatter"},{"customdata":{"dtype":"f8","bdata":"AAAAEF\u002f\u002fuUGlNr6ZvkQ7QKmCptu0LyNAAAAA\u002fGM+k0GSJlMME+c0QCHpzGbL8SFAAAAAEqWaq0FDAqvxgxgoQFKF29n1cSFA","shape":"3, 3"},"hovertemplate":"TIC %{customdata[0]}\u003cbr\u003ePeriod %{x:.5f} d\u003cbr\u003eDepth %{y:.0f} ppm\u003cbr\u003eSNR %{customdata[1]:.1f}\u003cbr\u003eSDE %{customdata[2]:.1f}","marker":{"color":"#00b894","line":{"color":"white","width":1.5},"size":11,"symbol":"diamond"},"mode":"markers","name":"new (3)","x":{"dtype":"f8","bdata":"1vOotbRN5j8mkv6VyfDpP4700n0c2OU\u002f"},"y":{"dtype":"f8","bdata":"SEfIF9oPk0AdR6JqFxmnQG4DI9FLbI5A"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"quiver":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"quiver"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternarygl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternarygl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","map":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"type":"log","title":{"text":"Period (days)"},"gridcolor":"#e4e4e4"},"yaxis":{"type":"log","title":{"text":"Depth (ppm)"},"gridcolor":"#e4e4e4"},"margin":{"l":60,"r":20,"t":40,"b":50},"font":{"color":"#191919"},"legend":{"orientation":"h","y":1.12},"height":460},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('8e0696e5-1fed-4588-831b-798d4d17e721');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-detections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Depth and period of every detection, by catalog status.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Select a heading to sort the table. SDE is the detection statistic. T0 is in BJD_TDB.</p>
+<div id="cell-detections-table" class="cell" data-execution_count="3">
+<div id="detections-table" class="cell-output cell-output-display" data-execution_count="3">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>All detections</caption>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+TIC
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Period (d)
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+T0 (BJD_TDB)
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Duration (h)
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Depth (ppm)
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+SNR
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+SDE
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Transits
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Sectors
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Status
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Match
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>439366538</td>
+<td>4.31361</td>
+<td>2459064.1928</td>
+<td>1.60</td>
+<td>10190</td>
+<td>10.9</td>
+<td>8.4</td>
+<td>8</td>
+<td>28 92</td>
+<td>matches a known TOI</td>
+<td>TOI-2374.01</td>
+</tr>
+<tr class="even">
+<td>130981260</td>
+<td>3.69282</td>
+<td>2460043.1959</td>
+<td>4.00</td>
+<td>4617</td>
+<td>49.3</td>
+<td>13.5</td>
+<td>12</td>
+<td>64 101</td>
+<td>matches a known TOI</td>
+<td>TOI-4177.01</td>
+</tr>
+<tr class="odd">
+<td>126864892</td>
+<td>2.34859</td>
+<td>2459964.6114</td>
+<td>1.60</td>
+<td>3429</td>
+<td>27.6</td>
+<td>22.1</td>
+<td>36</td>
+<td>61 88 108 109</td>
+<td>matches a known TOI</td>
+<td>TOI-4212.01</td>
+</tr>
+<tr class="even">
+<td>126864892</td>
+<td>1.17051</td>
+<td>2459964.3114</td>
+<td>6.00</td>
+<td>371</td>
+<td>7.7</td>
+<td>7.1</td>
+<td>75</td>
+<td>61 88 108 109</td>
+<td>matches a known TCE</td>
+<td>00126864892-01 (s0109-s0109)</td>
+</tr>
+<tr class="odd">
+<td>315096343</td>
+<td>4.34977</td>
+<td>2459993.2446</td>
+<td>4.00</td>
+<td>2362</td>
+<td>32.5</td>
+<td>13.7</td>
+<td>9</td>
+<td>62 99</td>
+<td>matches a known TOI</td>
+<td>TOI-2978.01</td>
+</tr>
+<tr class="even">
+<td>9033144</td>
+<td>4.71506</td>
+<td>2458358.9957</td>
+<td>2.60</td>
+<td>3291</td>
+<td>86.1</td>
+<td>20.5</td>
+<td>16</td>
+<td>2 29 69 96</td>
+<td>matches a known TOI</td>
+<td>TOI-367.01</td>
+</tr>
+<tr class="odd">
+<td>220016044</td>
+<td>0.93986</td>
+<td>2459089.3309</td>
+<td>1.00</td>
+<td>524</td>
+<td>16.9</td>
+<td>18.0</td>
+<td>68</td>
+<td>29 30 69</td>
+<td>matches a known TOI</td>
+<td>TOI-357.01</td>
+</tr>
+<tr class="even">
+<td>282485660</td>
+<td>6.30848</td>
+<td>2460071.1150</td>
+<td>2.60</td>
+<td>3939</td>
+<td>43.5</td>
+<td>15.0</td>
+<td>8</td>
+<td>65 103</td>
+<td>matches a known TOI</td>
+<td>TOI-5005.01</td>
+</tr>
+<tr class="odd">
+<td>22186226</td>
+<td>9.21730</td>
+<td>2459369.0940</td>
+<td>6.00</td>
+<td>2549</td>
+<td>55.3</td>
+<td>13.6</td>
+<td>7</td>
+<td>39 66 93</td>
+<td>matches a known TOI</td>
+<td>TOI-4385.01</td>
+</tr>
+<tr class="even">
+<td>436166416</td>
+<td>3.59958</td>
+<td>2460510.1105</td>
+<td>2.60</td>
+<td>6769</td>
+<td>28.5</td>
+<td>10.2</td>
+<td>11</td>
+<td>81 82</td>
+<td>matches a known TOI</td>
+<td>TOI-4497.01</td>
+</tr>
+<tr class="odd">
+<td>436166416</td>
+<td>0.69699</td>
+<td>2460507.0397</td>
+<td>6.00</td>
+<td>1220</td>
+<td>27.3</td>
+<td>9.6</td>
+<td>56</td>
+<td>81 82</td>
+<td>new</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>436166416</td>
+<td>0.66537</td>
+<td>2460507.1439</td>
+<td>2.60</td>
+<td>766</td>
+<td>7.9</td>
+<td>7.5</td>
+<td>18</td>
+<td>81 82</td>
+<td>matches a known TCE</td>
+<td>00436166416-02 (s0014-s0086)</td>
+</tr>
+<tr class="odd">
+<td>366631954</td>
+<td>4.73695</td>
+<td>2459230.2154</td>
+<td>2.60</td>
+<td>1064</td>
+<td>22.8</td>
+<td>22.3</td>
+<td>22</td>
+<td>34 44 45 46 72</td>
+<td>matches a known TOI</td>
+<td>TOI-5068.01</td>
+</tr>
+<tr class="even">
+<td>125739286</td>
+<td>4.51112</td>
+<td>2459338.0189</td>
+<td>4.00</td>
+<td>9990</td>
+<td>216.2</td>
+<td>13.8</td>
+<td>9</td>
+<td>38 102</td>
+<td>matches a known TOI</td>
+<td>TOI-1934.01</td>
+</tr>
+<tr class="odd">
+<td>274215536</td>
+<td>1.33417</td>
+<td>2459941.3948</td>
+<td>1.00</td>
+<td>2021</td>
+<td>31.9</td>
+<td>18.4</td>
+<td>25</td>
+<td>60 73</td>
+<td>matches a known TOI</td>
+<td>TOI-1701.01</td>
+</tr>
+<tr class="even">
+<td>248387177</td>
+<td>10.13877</td>
+<td>2459122.6772</td>
+<td>4.00</td>
+<td>2518</td>
+<td>39.9</td>
+<td>12.2</td>
+<td>11</td>
+<td>30 42 43 70 97</td>
+<td>matches a known TOI</td>
+<td>TOI-2425.01</td>
+</tr>
+<tr class="odd">
+<td>268143410</td>
+<td>3.14952</td>
+<td>2460209.3120</td>
+<td>2.60</td>
+<td>541</td>
+<td>9.0</td>
+<td>9.3</td>
+<td>12</td>
+<td>70 71</td>
+<td>matches a known TOI</td>
+<td>TOI-5536.01</td>
+</tr>
+<tr class="even">
+<td>434234955</td>
+<td>6.05893</td>
+<td>2459178.5316</td>
+<td>2.60</td>
+<td>1859</td>
+<td>21.4</td>
+<td>15.1</td>
+<td>11</td>
+<td>32 43 44</td>
+<td>matches a known TOI</td>
+<td>TOI-944.01</td>
+</tr>
+<tr class="odd">
+<td>80713983</td>
+<td>0.81064</td>
+<td>2459964.7293</td>
+<td>6.00</td>
+<td>2957</td>
+<td>20.9</td>
+<td>9.0</td>
+<td>117</td>
+<td>61 62 88 89</td>
+<td>new</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>80713983</td>
+<td>4.21876</td>
+<td>2459966.5112</td>
+<td>1.00</td>
+<td>7885</td>
+<td>14.2</td>
+<td>8.1</td>
+<td>12</td>
+<td>61 62 88 89</td>
+<td>matches a known TOI</td>
+<td>TOI-2888.01</td>
+</tr>
+<tr class="odd">
+<td>231559817</td>
+<td>5.10450</td>
+<td>2459965.7384</td>
+<td>4.00</td>
+<td>2900</td>
+<td>10.4</td>
+<td>12.5</td>
+<td>11</td>
+<td>61 88 109</td>
+<td>matches a known TOI</td>
+<td>TOI-4836.01</td>
+</tr>
+<tr class="even">
+<td>231559817</td>
+<td>0.68263</td>
+<td>2459964.2467</td>
+<td>6.00</td>
+<td>974</td>
+<td>12.0</td>
+<td>8.7</td>
+<td>90</td>
+<td>61 88 109</td>
+<td>new</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="cross-match-summary" class="level2">
+<h2 class="anchored" data-anchor-id="cross-match-summary">Cross-match summary</h2>
+<div id="cell-crossmatch" class="cell" data-execution_count="4">
+<div id="crossmatch" class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th>Status</th>
+<th>Detections</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>matches a known TOI</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>matches a known TCE</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>new</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>A match can be a harmonic. In that case the detected period is a simple multiple or fraction of the catalog period.</p>
+</section>
+<section id="completeness" class="level2">
+<h2 class="anchored" data-anchor-id="completeness">Completeness</h2>
+<p>Synthetic transits were injected into the same light curves before detrending. Known detections were removed first. The search then ran with the production settings.</p>
+<div id="cell-fig-completeness" class="cell" data-execution_count="5">
+<div id="fig-completeness" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-completeness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:460px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="d0d77511-f140-4381-9d8f-2ade087743c6" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("d0d77511-f140-4381-9d8f-2ade087743c6")) {                    Plotly.newPlot(                        "d0d77511-f140-4381-9d8f-2ade087743c6",                        [{"colorbar":{"tickformat":".0%","title":{"text":"Recovered"}},"colorscale":[[0.0,"#f3f7fd"],[0.25,"#a9cbf3"],[0.5,"#5b9fe8"],[0.75,"#257de0"],[1.0,"#134a8a"]],"customdata":{"dtype":"f8","bdata":"AAAAAAAANEAAAAAAAABwvLNXs3Xpn8Q\u002fAAAAAAAANEBzMRoYUTCCP9QrBnKzOc4\u002fAAAAAAAANEAAAAAAAABwvLNXs3Xpn8Q\u002fAAAAAAAANEAAAAAAAABwvLNXs3Xpn8Q\u002fAAAAAAAANEBkj6RoRIbQP36aOAiqDeU\u002fAAAAAAAANECGzFd94IicP0um2MA1RNM\u002fAAAAAAAANEAAAAAAAABwvLNXs3Xpn8Q\u002fAAAAAAAANEBzMRoYUTCCP9QrBnKzOc4\u002fAAAAAAAANEDXxFyg0rPbPwD3MPqxM+o\u002fAAAAAAAANEDWc1XbpSfTPxVGVRItbOY\u002fAAAAAAAANECGzFd94IicP0um2MA1RNM\u002fAAAAAAAANEBzMRoYUTCCP9QrBnKzOc4\u002fAAAAAAAANEB9UuZosb3YP2ASd9KO\u002f+g\u002fAAAAAAAANEB9UuZosb3YP2ASd9KO\u002f+g\u002fAAAAAAAANECDtiO2xAHMP8LWjEsnoeM\u002fAAAAAAAANED2lXVE3KK8P29wT0xD\u002f90\u002fAAAAAAAANEAHKa8286\u002fiP9GJD15Da+0\u002fAAAAAAAANEAEy47vq+TVP064rcvdvOc\u002fAAAAAAAANEB9UuZosb3YP2ASd9KO\u002f+g\u002fAAAAAAAANEB9UuZosb3YP2ASd9KO\u002f+g\u002f","shape":"5, 4, 3"},"hovertemplate":"Period %{x} d\u003cbr\u003eDepth %{y} ppm\u003cbr\u003eRecovered %{z:.0%} of %{customdata[0]}\u003cbr\u003e95% interval %{customdata[1]:.0%}\u2013%{customdata[2]:.0%}\u003cextra\u003e\u003c\u002fextra\u003e","texttemplate":"%{z:.0%}","x":["0.5\u20131.5","1.5\u20134","4\u20138","8\u201313"],"xgap":2,"y":["100\u2013200","200\u2013400","400\u2013800","800\u20131600","1600\u20133200"],"ygap":2,"z":{"dtype":"f8","bdata":"AAAAAAAAAACamZmZmZmpPwAAAAAAAAAAAAAAAAAAAADNzMzMzMzcP5qZmZmZmbk\u002fAAAAAAAAAACamZmZmZmpP83MzMzMzOQ\u002fAAAAAAAA4D+amZmZmZm5P5qZmZmZmak\u002fMzMzMzMz4z8zMzMzMzPjP5qZmZmZmdk\u002fAAAAAAAA0D+amZmZmZnpP5qZmZmZmeE\u002fMzMzMzMz4z8zMzMzMzPjPw==","shape":"5, 4"},"zmax":1,"zmin":0,"type":"heatmap"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"quiver":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"quiver"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternarygl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternarygl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","map":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Injected period (days)"},"type":"category","gridcolor":"#e4e4e4"},"yaxis":{"title":{"text":"Injected depth (ppm)"},"type":"category","gridcolor":"#e4e4e4"},"margin":{"l":60,"r":20,"t":40,"b":50},"font":{"color":"#191919"},"legend":{"orientation":"h","y":1.12},"height":460},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('d0d77511-f140-4381-9d8f-2ade087743c6');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-completeness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Recovered fraction by injected period and depth. Hover for 95% intervals.
+</figcaption>
+</figure>
+</div>
+</div>
+<div id="cell-limits" class="cell" data-execution_count="6">
+<div id="limits" class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
+<p>Shallowest depth bin with at least 50% recovery, when every deeper bin also reaches it:</p>
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th>Period (days)</th>
+<th>Depth limit (ppm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.5–1.5</td>
+<td>400</td>
+</tr>
+<tr class="even">
+<td>1.5–4</td>
+<td>400</td>
+</tr>
+<tr class="odd">
+<td>4–8</td>
+<td>1600</td>
+</tr>
+<tr class="even">
+<td>8–13</td>
+<td>1600</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>These limits are averages over 20 different stars, and each cell has few injections, so the intervals are wide. Recovery differs strongly between stars. It is zero for some of them, so the limits above do not apply to those stars. Active stars lose much of their data when a long variability signal is removed before the injection.</p>
+<div id="cell-by-star" class="cell" data-execution_count="7">
+<div id="by-star" class="cell-output cell-output-display" data-execution_count="7">
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Recovered injections by star</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+TIC
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Injected
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Recovered
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Recovered (%)
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9033144</td>
+<td>20</td>
+<td>10</td>
+<td>50</td>
+</tr>
+<tr class="even">
+<td>13883872</td>
+<td>17</td>
+<td>13</td>
+<td>76</td>
+</tr>
+<tr class="odd">
+<td>22186226</td>
+<td>19</td>
+<td>12</td>
+<td>63</td>
+</tr>
+<tr class="even">
+<td>35582553</td>
+<td>19</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>80713983</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>125739286</td>
+<td>25</td>
+<td>9</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td>126864892</td>
+<td>27</td>
+<td>6</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>130981260</td>
+<td>23</td>
+<td>5</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>220016044</td>
+<td>9</td>
+<td>3</td>
+<td>33</td>
+</tr>
+<tr class="even">
+<td>231559817</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>248387177</td>
+<td>22</td>
+<td>10</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>268143410</td>
+<td>21</td>
+<td>13</td>
+<td>62</td>
+</tr>
+<tr class="odd">
+<td>274215536</td>
+<td>17</td>
+<td>5</td>
+<td>29</td>
+</tr>
+<tr class="even">
+<td>282485660</td>
+<td>16</td>
+<td>8</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>315096343</td>
+<td>21</td>
+<td>10</td>
+<td>48</td>
+</tr>
+<tr class="even">
+<td>366631954</td>
+<td>18</td>
+<td>9</td>
+<td>50</td>
+</tr>
+<tr class="odd">
+<td>434234955</td>
+<td>14</td>
+<td>8</td>
+<td>57</td>
+</tr>
+<tr class="even">
+<td>436166416</td>
+<td>18</td>
+<td>2</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>439366538</td>
+<td>31</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>456971986</td>
+<td>23</td>
+<td>4</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+document.querySelectorAll("table.sortable").forEach((table) => {
+  const heads = [...table.querySelectorAll("thead th")];
+  heads.forEach((head, column) => {
+    head.querySelector("button").addEventListener("click", () => {
+      const ascending = head.getAttribute("aria-sort") !== "ascending";
+      heads.forEach((other) => other.removeAttribute("aria-sort"));
+      head.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      const body = table.tBodies[0];
+      const text = (row) => row.cells[column].textContent.trim();
+      const compare = (a, b) => {
+        const [x, y] = [text(a), text(b)];
+        const numeric = x !== "" && y !== "" && !isNaN(x) && !isNaN(y);
+        return numeric ? x - y : x.localeCompare(y);
+      };
+      const rows = [...body.rows].sort(compare);
+      if (!ascending) rows.reverse();
+      body.append(...rows);
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/marcelorodriguesdev\.github\.io\/tess-transit-search\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Independent analysis. Detections are candidates, not confirmed planets.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

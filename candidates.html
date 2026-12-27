@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Detections without a catalog match – TESS transit search</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script>
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+</script>
+<script type="module">import "https://cdn.plot.ly/plotly-4.4.0.min"</script>
+
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">TESS transit search</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./search.html"> 
+<span class="menu-text">Search</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./candidates.html" aria-current="page"> 
+<span class="menu-text">Candidates</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Detections without a catalog match</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>These signals match no TOI and no TCE within the tolerances. <strong>They are candidates, not planets.</strong> Common causes are stellar variability, residual instrument noise, eclipsing binaries, contamination by nearby stars, and leftovers of a deeper known signal in the same star.</p>
+<p>The status “requires follow-up” means only that no check failed.</p>
+<div id="cards" class="cell" data-execution_count="2">
+<section id="tic-436166416-detection-436166416-02" class="level2">
+<h2 class="anchored" data-anchor-id="tic-436166416-detection-436166416-02">TIC 436166416, detection 436166416-02</h2>
+<p><strong>Status: rejected by checks</strong></p>
+<p>Period 0.69699 d, T0 2460507.0397 BJD_TDB, duration 6.00 h, depth 1220 ppm, SNR 27.3, SDE 9.6, 56 transits, sectors 81 82.</p>
+<p><strong>Caution:</strong> The dip lasts 36% of the period, which suggests stellar variability instead of a transit. The star is also brighter at the opposite phase (12.4 sigma).</p>
+<div style="height:340px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="f808f2ce-d861-4617-be33-02358e678263" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("f808f2ce-d861-4617-be33-02358e678263")) {                    Plotly.newPlot(                        "f808f2ce-d861-4617-be33-02358e678263",                        [{"hovertemplate":"%{x:.2f} h\u003cbr\u003e%{y:.0f} ppm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","size":6},"mode":"markers","x":{"dtype":"f8","bdata":"FXvsNt6kIMB+A0iUC3ogwOiLo\u002fE4TyDAURT\u002fTmYkIMB0ObVYJ\u002fMfwEZKbBOCnR\u002fAGlsjztxHH8Dsa9qIN\u002fIewMB8kUOSnB7AkY1I\u002fuxGHsBknv+4R\u002fEdwDevtnOimx3ACMBtLv1FHcDc0CTpV\u002fAcwK7h26OymhzAgPKSXg1FHMBTA0oZaO8bwCQUAdTCmRvA+CS4jh1EG8DKNW9JeO4awJ5GJgTTmBrAcFfdvi1DGsBCaJR5iO0ZwBV5SzTjlxnA6IkC7z1CGcC6mrmpmOwYwIyrcGTzlhjAYLwnH05BGMAyzd7ZqOsXwATelZQDlhfA1u5MT15AF8Cq\u002fwMKueoWwHwQu8QTlRbATiFyf24\u002fFsAiMik6yekVwPRC4PQjlBXAxlOXr34+FcCZZE5q2egUwGt1BSU0kxTAPoa83449FMAQl3Oa6ecTwOOnKlVEkhPAtbjhD588E8CHyZjK+eYSwFvaT4VUkRLALesGQK87EsAA\u002fL36CeYRwNIMdbVkkBHApR0scL86EcB3LuMqGuUQwEo\u002fmuV0jxDAHFBRoM85EMDdwRC2VMgPwIPjfisKHQ\u002fAKAXtoL9xDsDOJlsWdcYNwHJIyYsqGw3AFmo3AeBvDMC8i6V2lcQLwGKtE+xKGQvAB8+BYQBuCsCs8O\u002fWtcIJwFASXkxrFwnA9jPMwSBsCMCaVTo31sAHwEB3qKyLFQfA5pgWIkFqBsCKuoSX9r4FwDDc8gysEwXA1P1ggmFoBMB5H8\u002f3Fr0DwB5BPW3MEQPAxGKr4oFmAsBphBlYN7sBwA6mh83sDwHAs8f1QqJkAMCw0sdwr3L\u002fv\u002foVpFsaHP6\u002fRVmARoXF\u002fL+OnFwx8G77v9rfOBxbGPq\u002fIyMVB8bB+L9tZvHxMGv3v7ipzdybFPa\u002fAu2pxwa+9L9MMIaycWfzv5dzYp3cEPK\u002f4LY+iEe68L9W9DXmZMfuv+p67rs6Guy\u002ffgGnkRBt6b8TiF9n5r\u002fmv6cOGD28EuS\u002fO5XQEpJl4b+fNxLRz3Ddv8hEg3x7Fti\u002f8lH0Jye80r80vsqmpcPKv4bYrP38DsC\u002fXcs7UlFppb9dyztSUWmlP4bYrP38DsA\u002fNL7KpqXDyj\u002fyUfQnJ7zSP8hEg3x7Ftg\u002fnzcS0c9w3T87ldASkmXhP6cOGD28EuQ\u002fE4hfZ+a\u002f5j9+AaeREG3pP+p67rs6Guw\u002fVvQ15mTH7j\u002fgtj6IR7rwP5dzYp3cEPI\u002fTDCGsnFn8z8C7anHBr70P7ipzdybFPY\u002fbWbx8TBr9z8jIxUHxsH4P9rfOBxbGPo\u002fjpxcMfBu+z9FWYBGhcX8P\u002foVpFsaHP4\u002fsNLHcK9y\u002fz+zx\u002fVComQAQA6mh83sDwFAaYQZWDe7AUDEYqvigWYCQB5BPW3MEQNAeR\u002fP9xa9A0DU\u002fWCCYWgEQDDc8gysEwVAirqEl\u002fa+BUDmmBYiQWoGQEB3qKyLFQdAmlU6N9bAB0D2M8zBIGwIQFASXkxrFwlArPDv1rXCCUAHz4FhAG4KQGKtE+xKGQtAvIuldpXEC0AWajcB4G8MQHJIyYsqGw1AziZbFnXGDUAoBe2gv3EOQIPjfisKHQ9A3cEQtlTID0AcUFGgzzkQQEo\u002fmuV0jxBAdy7jKhrlEEClHSxwvzoRQNIMdbVkkBFAAPy9+gnmEUAt6wZArzsSQFvaT4VUkRJAh8mYyvnmEkC1uOEPnzwTQOOnKlVEkhNAEJdzmunnE0A+hrzfjj0UQGt1BSU0kxRAmWROatnoFEDGU5evfj4VQPRC4PQjlBVAIjIpOsnpFUBOIXJ\u002fbj8WQHwQu8QTlRZAqv8DCrnqFkDW7kxPXkAXQATelZQDlhdAMs3e2ajrF0BgvCcfTkEYQIyrcGTzlhhAupq5qZjsGEDoiQLvPUIZQBV5SzTjlxlAQmiUeYjtGUBwV92+LUMaQJ5GJgTTmBpAyjVvSXjuGkD4JLiOHUQbQCQUAdTCmRtAUwNKGWjvG0CA8pJeDUUcQK7h26OymhxA3NAk6VfwHEAIwG0u\u002fUUdQDevtnOimx1AZJ7\u002fuEfxHUCRjUj+7EYeQMB8kUOSnB5A7GvaiDfyHkAaWyPO3EcfQEZKbBOCnR9AdDm1WCfzH0BRFP9OZiQgQOiLo\u002fE4TyBAfgNIlAt6IEAVe+w23qQgQA=="},"y":{"dtype":"f8","bdata":"mpmZmZk5UkDNzMzMzFxoQGZmZmZmnnBAmpmZmZmpa0BmZmZmZoZiQM3MzMzMnHJAmpmZmZmpZEAzMzMzMzMXQJqZmZmZ+VhAmpmZmZnpZkCamZmZmZlCQM3MzMzMjETAMzMzMzOTXECamZmZmZnJv83MzMzMDFpAMzMzMzPzYkAAAAAAAEBOwGZmZmZmZlZAAAAAAAAALUDNzMzMzBxoQAAAAAAA4GFAAAAAAACwZEAzMzMzM7NhQM3MzMzMHGBAmpmZmZk5W8DNzMzMzMxWQAAAAAAAwEFAzczMzMwscMCamZmZmTlbQDMzMzMzc1jAZmZmZmYmYsBmZmZmZrZjwJqZmZmZmRHAMzMzMzODYMAAAAAAALh5wGZmZmZmpmjAAAAAAABQbsDNzMzMzNxwwDMzMzMzA2nAmpmZmZn5a8DNzMzMzExRwDMzMzMzg4jAmpmZmZlpbMCamZmZmS2BwDMzMzMzY3rAzczMzMw8gcAzMzMzM8N1wDMzMzMzF4PAMzMzMzMvgcAzMzMzM3OFwGZmZmZm8oLAAAAAAAB0iMDNzMzMzGSHwDMzMzMzH4bAmpmZmZm5gcAAAAAAAGSIwGZmZmZmNoXAMzMzMzNPjMBmZmZmZpqHwM3MzMzMOI\u002fAMzMzMzO\u002fjcDNzMzMzICIwDMzMzMzb4zAAAAAAAA4jMAzMzMzMzePwM3MzMzMIJLAmpmZmZkVjsBmZmZmZkyUwM3MzMzMaInAmpmZmZknlMCamZmZmT2LwDMzMzMzCZHAmpmZmZmhh8AzMzMzM6+SwM3MzMzMxI3AmpmZmZm9kMBmZmZmZjKNwDMzMzMzvZPAZmZmZmYAk8CamZmZmdGUwJqZmZmZH5PAzczMzMzUkcDNzMzMzBCRwGZmZmZmDpTAMzMzMzPPksDNzMzMzPqQwM3MzMzMZpLAmpmZmZmplcAzMzMzM0mTwM3MzMzMipTAZmZmZmYUmMAzMzMzM02QwM3MzMzMcJPAMzMzMzOdlMBmZmZmZiaVwJqZmZmZdZjAzczMzMz+lcAzMzMzMzGVwGZmZmZmcJjAzczMzMx+ksAzMzMzM6eWwAAAAAAAnJPAzczMzMyMlsDNzMzMzOaVwJqZmZmZoZXAAAAAAADAlMAAAAAAAJKTwDMzMzMzn5TAmpmZmZmTlsCamZmZmYmUwJqZmZmZg5PAAAAAAACumMAAAAAAAAaRwDMzMzMzN5bAAAAAAADOlMDNzMzMzPyWwM3MzMzMsJPAAAAAAABsj8AAAAAAAJyTwGZmZmZmBJXAAAAAAACElMBmZmZmZlKNwJqZmZmZr5XAZmZmZmZejsDNzMzMzJqRwGZmZmZmWJHAZmZmZmYCk8AzMzMzM4eQwAAAAAAASJHAmpmZmZnticCamZmZmbOSwJqZmZmZ7ZHAAAAAAAD8isAzMzMzM5uOwM3MzMzMCIrAAAAAAAC4kcDNzMzMzIiHwM3MzMzMpIzAzczMzMxMisCamZmZmQmGwAAAAAAASIbAzczMzMyUjsAAAAAAAICDwAAAAAAADIbAAAAAAACEhsDNzMzMzMSHwGZmZmZmiofAmpmZmZk9gsCamZmZmT2DwM3MzMzMtIXAZmZmZmYagMBmZmZmZo59wGZmZmZm5njAmpmZmZk5f8AzMzMzM0N\u002fwGZmZmZmfoDAAAAAAABwa8BmZmZmZl5wwJqZmZmZ0XnAMzMzMzOLeMBmZmZmZlZrwJqZmZmZmek\u002fmpmZmZk5ZMAzMzMzM3NswGZmZmZmZitAmpmZmZk5YsAAAAAAAHBhwJqZmZmZqXrAzczMzMysa8AAAAAAAAAswGZmZmZm5lxAmpmZmZlpYkAzMzMzMzMHQAAAAAAAAEnAZmZmZmbGVEAAAAAAAEBHwAAAAAAAACBAMzMzMzMzJkAAAAAAACB0QGZmZmZmZiFAzczMzMysYUBmZmZmZoZXQDMzMzMzM3NAMzMzMzOzQUDNzMzMzKxqQAAAAAAA8GJAZmZmZmYmREDNzMzMzIRzQJqZmZmZYXZAmpmZmZlJY0DNzMzMzNxnQM3MzMzMDFBAZmZmZmYOhUBmZmZmZo50QAAAAAAAmHVAAAAAAABASECamZmZmQlgQAAAAAAA0G9AzczMzMwMbkAzMzMzM7N0QA=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"quiver":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"quiver"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternarygl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternarygl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","map":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Time from mid-transit (hours)"},"gridcolor":"#e4e4e4"},"yaxis":{"title":{"text":"Relative flux (ppm)"},"gridcolor":"#e4e4e4"},"margin":{"l":60,"r":20,"t":40,"b":50},"font":{"color":"#191919"},"legend":{"orientation":"h","y":1.12},"height":340},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('f808f2ce-d861-4617-be33-02358e678263');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Vetting checklist of detection 436166416-02</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Check
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Result
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Meaning
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>odd even</td>
+<td>pass</td>
+<td>1.53</td>
+<td>odd/even depth difference in sigma</td>
+</tr>
+<tr class="even">
+<td>secondary eclipse</td>
+<td>pass</td>
+<td>-12.39</td>
+<td>depth at the secondary phase in sigma</td>
+</tr>
+<tr class="odd">
+<td>transit count</td>
+<td>pass</td>
+<td>39.00</td>
+<td>transits with enough data</td>
+</tr>
+<tr class="even">
+<td>duration consistency</td>
+<td>fail</td>
+<td>2.40</td>
+<td>observed duration / longest circular-orbit duration</td>
+</tr>
+<tr class="odd">
+<td>per transit snr</td>
+<td>pass</td>
+<td>4.65</td>
+<td>median SNR per transit; strongest transit holds 5% of SNR</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tic-80713983-detection-80713983-01" class="level2">
+<h2 class="anchored" data-anchor-id="tic-80713983-detection-80713983-01">TIC 80713983, detection 80713983-01</h2>
+<p><strong>Status: requires follow-up</strong></p>
+<p>Period 0.81064 d, T0 2459964.7293 BJD_TDB, duration 6.00 h, depth 2957 ppm, SNR 20.9, SDE 9.0, 117 transits, sectors 61 62 88 89.</p>
+<p><strong>Caution:</strong> The dip lasts 31% of the period, which suggests stellar variability instead of a transit. The star is also brighter at the opposite phase (12.9 sigma).</p>
+<div style="height:340px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="400d20dd-1909-4b90-8b38-5a7e239d61b0" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("400d20dd-1909-4b90-8b38-5a7e239d61b0")) {                    Plotly.newPlot(                        "400d20dd-1909-4b90-8b38-5a7e239d61b0",                        [{"hovertemplate":"%{x:.2f} h\u003cbr\u003e%{y:.0f} ppm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","size":6},"mode":"markers","x":{"dtype":"f8","bdata":"BsaSCLBbI8DZdrq44SkjwKwn4mgT+CLAftgJGUXGIsBRiTHJdpQiwCQ6WXmoYiLA+OqAKdowIsDKm6jZC\u002f8hwJ5M0Ik9zSHAcP33OW+bIcBDrh\u002fqoGkhwBZfR5rSNyHA6Q9vSgQGIcC8wJb6NdQgwI9xvqpnoiDAYiLmWplwIMA00w0Lyz4gwAeENbv8DCDAtGm61ly2H8Bbywk3wFIfwAAtWZcj7x7Apo6o94aLHsBN8PdX6icewPJRR7hNxB3AmLOWGLFgHcA+FeZ4FP0cwON2Ndl3mRzAiNiEOds1HMAwOtSZPtIbwNWbI\u002fqhbhvAev1yWgULG8AiX8K6aKcawMfAERvMQxrAbCJhey\u002fgGcAShLDbknwZwLjl\u002fzv2GBnAXkdPnFm1GMAEqZ78vFEYwKoK7lwg7hfAT2w9vYOKF8D0zYwd5yYXwJsv3H1KwxbAQJEr3q1fFsDm8no+EfwVwI1Uyp50mBXAM7YZ\u002f9c0FcDYF2lfO9EUwH55uL+ebRTAJNsHIAIKFMDKPFeAZaYTwG+epuDIQhPAFQD2QCzfEsC7YUWhj3sSwGHDlAHzFxLAByXkYVa0EcCthjPCuVARwFLogiId7RDA+EnSgoCJEMCeqyHj4yUQwIka4oaOhA\u002fA1N2AR1W9DsAfoR8IHPYNwGpkvsjiLg3AtiddialnDMAC6\u002ftJcKALwEyumgo32QrAmnE5y\u002f0RCsDmNNiLxEoJwDD4dkyLgwjAfLsVDVK8B8DIfrTNGPUGwBNCU47fLQbAYAXyTqZmBcCryJAPbZ8EwPeLL9Az2APAQk\u002fOkPoQA8COEm1RwUkCwNrVCxKIggHAJZmq0k67AMDiuJImK+j\u002fv3o\u002f0Ke4Wf6\u002fEcYNKUbL\u002fL+nTEuq0zz7v0DTiCthrvm\u002f1lnGrO4f+L9u4AMufJH2vwZnQa8JA\u002fW\u002fnO1+MJd08780dLyxJObxv8v6+TKyV\u002fC\u002fxAJvaH+S7b\u002f0D+pqmnXqvyIdZW21WOe\u002fUSrgb9A75L+AN1ty6x7hv1yJrOkMBNy\u002fuqOi7kLK1b8ufDHn8SDPv+iwHfFdrcK\u002fi5Yn7CfnqL+LlifsJ+eoP+iwHfFdrcI\u002fLnwx5\u002fEgzz+6o6LuQsrVP1yJrOkMBNw\u002fgDdbcuse4T9RKuBv0DvkPyIdZW21WOc\u002f9A\u002fqapp16j\u002fEAm9of5LtP8v6+TKyV\u002fA\u002fNHS8sSTm8T+c7X4wl3TzPwZnQa8JA\u002fU\u002fbuADLnyR9j\u002fWWcas7h\u002f4P0DTiCthrvk\u002fp0xLqtM8+z8Rxg0pRsv8P3o\u002f0Ke4Wf4\u002f4riSJivo\u002fz8lmarSTrsAQNrVCxKIggFAjhJtUcFJAkBCT86Q+hADQPeLL9Az2ANAq8iQD22fBEBgBfJOpmYFQBNCU47fLQZAyH60zRj1BkB8uxUNUrwHQDD4dkyLgwhA5jTYi8RKCUCacTnL\u002fREKQEyumgo32QpAAuv7SXCgC0C2J12JqWcMQGpkvsjiLg1AH6EfCBz2DUDU3YBHVb0OQIka4oaOhA9Anqsh4+MlEED4SdKCgIkQQFLogiId7RBArYYzwrlQEUAHJeRhVrQRQGHDlAHzFxJAu2FFoY97EkAVAPZALN8SQG+epuDIQhNAyjxXgGWmE0Ak2wcgAgoUQH55uL+ebRRA2BdpXzvRFEAzthn\u002f1zQVQI1Uyp50mBVA5vJ6PhH8FUBAkSverV8WQJsv3H1KwxZA9M2MHecmF0BPbD29g4oXQKoK7lwg7hdABKme\u002fLxRGEBeR0+cWbUYQLjl\u002fzv2GBlAEoSw25J8GUBsImF7L+AZQMfAERvMQxpAIl\u002fCuminGkB6\u002fXJaBQsbQNWbI\u002fqhbhtAMDrUmT7SG0CI2IQ52zUcQON2Ndl3mRxAPhXmeBT9HECYs5YYsWAdQPJRR7hNxB1ATfD3V+onHkCmjqj3hoseQAAtWZcj7x5AW8sJN8BSH0C0abrWXLYfQAeENbv8DCBANNMNC8s+IEBiIuZamXAgQI9xvqpnoiBAvMCW+jXUIEDpD29KBAYhQBZfR5rSNyFAQ64f6qBpIUBw\u002ffc5b5shQJ5M0Ik9zSFAypuo2Qv\u002fIUD46oAp2jAiQCQ6WXmoYiJAUYkxyXaUIkB+2AkZRcYiQKwn4mgT+CJA2Xa6uOEpI0AGxpIIsFsjQA=="},"y":{"dtype":"f8","bdata":"MzMzMzOTiEAAAAAAAEB3QM3MzMzMsItAmpmZmZk9hkDNzMzMzBR2QGZmZmZmxohAZmZmZmYWhECamZmZmUWFQAAAAAAAyIFAzczMzMx8iUCamZmZmWlyQGZmZmZmPoFAZmZmZmYGhkAAAAAAAGB3QJqZmZmZZYRAZmZmZmaqg0AzMzMzMxuAQGZmZmZmJnxAzczMzMzMiUDNzMzMzEx\u002fQJqZmZmZEXlAMzMzMzPrhkCamZmZmSlyQAAAAAAAsIRAzczMzMwEdkCamZmZmdF1QDMzMzMzy3lAmpmZmZnhgUAAAAAAAFB4QJqZmZmZmSDAzczMzMykfkAzMzMzMyNqQJqZmZmZCX5AzczMzMwcc0DNzMzMzMxFQGZmZmZmNmZAmpmZmZkZYkAzMzMzM4NmQGZmZmZmBnHAMzMzMzOzOkAzMzMzM9NiwJqZmZmZ0XHAZmZmZmZ2Z0DNzMzMzFiAwDMzMzMz43HAZmZmZmb2e8AAAAAAAHh+wGZmZmZmvnXAZmZmZmaih8CamZmZmalswGZmZmZmdo7AAAAAAAD0isCamZmZmdmEwJqZmZmZgZDAzczMzMxEjMAAAAAAAEaQwAAAAAAAZpDAMzMzMzM1k8BmZmZmZtaOwAAAAAAAcpXAmpmZmZnLlMDNzMzMzDqUwDMzMzMztZ7AzczMzMxgmcDNzMzMzMCbwGZmZmZmJ6DAMzMzMzMZn8AzMzMzM62bwAAAAAAANJ7AMzMzMzMln8DNzMzMzKSdwAAAAAAAvKPAZmZmZmZqnsDNzMzMzCeiwGZmZmZmBKXAZmZmZmaxocAAAAAAAMmkwAAAAAAAw6PAzczMzMw9pcCamZmZmRShwJqZmZmZ66TAAAAAAABfpsAzMzMzM0yiwDMzMzMzgqjAZmZmZmZYo8DNzMzMzKKnwAAAAAAAkKbAmpmZmZlDpcAzMzMzMxKowJqZmZmZfqXAMzMzMzMKqcAAAAAAAM6kwDMzMzMzs6nAmpmZmZkDp8AzMzMzMxKmwGZmZmZmCavAMzMzMzNCp8AzMzMzM8+nwDMzMzMz5qfAmpmZmZlJqMAzMzMzM2yowJqZmZmZWqbAmpmZmZkAqMAzMzMzM6elwDMzMzMzz6rAmpmZmZlkp8AAAAAAADqnwDMzMzMzwavAZmZmZmafpMAAAAAAABypwJqZmZmZu6fAAAAAAACtp8BmZmZmZkGowM3MzMzMP6jAzczMzMxdp8AzMzMzM9GlwAAAAAAAxavAZmZmZmYUpsAzMzMzM9qlwGZmZmZmYqvAMzMzMzN2pMAzMzMzMxCowM3MzMzMdKXAZmZmZmbppcCamZmZmdCkwAAAAAAAtqXAMzMzMzNlpcDNzMzMzF+gwM3MzMzMkafAZmZmZmZWosCamZmZmV+jwDMzMzMzP6bAmpmZmZnVnsDNzMzMzASjwDMzMzMzP6LAzczMzMxZosAzMzMzM1qhwJqZmZmZ3KDAmpmZmZnDn8BmZmZmZoiYwAAAAAAA\u002fqLAmpmZmZkHmsDNzMzMzGyawJqZmZmZDZ3AzczMzMzelcDNzMzMzJKbwGZmZmZmaJrAmpmZmZm1mcCamZmZmTmUwAAAAAAAuJjAMzMzMzOPk8CamZmZmd2OwJqZmZmZ8ZfAMzMzMzOLkcDNzMzMzOaQwAAAAAAAkpPAZmZmZmY6i8BmZmZmZsSRwGZmZmZmJJPAMzMzMzN3hsBmZmZmZl6IwAAAAAAAoIrAzczMzMwUe8CamZmZmSF7wAAAAAAA6I3AzczMzMw8f8AAAAAAAAB8wAAAAAAARILAZmZmZmZOdMAzMzMzMwtywDMzMzMzE3TAZmZmZmZmYMBmZmZmZvZpwDMzMzMzI2XAzczMzMyca8AAAAAAAABFwDMzMzMzc0VAmpmZmZlJYsAzMzMzMwNtQAAAAAAAAFfAmpmZmZlZVkDNzMzMzIxdQJqZmZmZWVpAMzMzMzNjfkDNzMzMzOR\u002fQGZmZmZmXnlAZmZmZmamYkCamZmZmYGBQJqZmZmZOXNAzczMzMxMcEAAAAAAAICKQDMzMzMz23hAMzMzMzNje0DNzMzMzGx\u002fQM3MzMzMVHlAmpmZmZk9g0AzMzMzM4uAQDMzMzMzX4hAzczMzMx8cUDNzMzMzPiBQA=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"quiver":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"quiver"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternarygl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternarygl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","map":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Time from mid-transit (hours)"},"gridcolor":"#e4e4e4"},"yaxis":{"title":{"text":"Relative flux (ppm)"},"gridcolor":"#e4e4e4"},"margin":{"l":60,"r":20,"t":40,"b":50},"font":{"color":"#191919"},"legend":{"orientation":"h","y":1.12},"height":340},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('400d20dd-1909-4b90-8b38-5a7e239d61b0');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Vetting checklist of detection 80713983-01</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Check
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Result
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Meaning
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>odd even</td>
+<td>pass</td>
+<td>0.45</td>
+<td>odd/even depth difference in sigma</td>
+</tr>
+<tr class="even">
+<td>secondary eclipse</td>
+<td>pass</td>
+<td>-12.89</td>
+<td>depth at the secondary phase in sigma</td>
+</tr>
+<tr class="odd">
+<td>transit count</td>
+<td>pass</td>
+<td>117.00</td>
+<td>transits with enough data</td>
+</tr>
+<tr class="even">
+<td>duration consistency</td>
+<td>not available</td>
+<td>not available</td>
+<td>observed duration / longest circular-orbit duration</td>
+</tr>
+<tr class="odd">
+<td>per transit snr</td>
+<td>pass</td>
+<td>1.69</td>
+<td>median SNR per transit; strongest transit holds 4% of SNR</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tic-231559817-detection-231559817-02" class="level2">
+<h2 class="anchored" data-anchor-id="tic-231559817-detection-231559817-02">TIC 231559817, detection 231559817-02</h2>
+<p><strong>Status: requires follow-up</strong></p>
+<p>Period 0.68263 d, T0 2459964.2467 BJD_TDB, duration 6.00 h, depth 974 ppm, SNR 12.0, SDE 8.7, 90 transits, sectors 61 88 109.</p>
+<p><strong>Caution:</strong> The dip lasts 37% of the period, which suggests stellar variability instead of a transit. The star is also brighter at the opposite phase (9.4 sigma).</p>
+<div style="height:340px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="25bb8e01-5685-4848-92bb-23df9c3195ef" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("25bb8e01-5685-4848-92bb-23df9c3195ef")) {                    Plotly.newPlot(                        "25bb8e01-5685-4848-92bb-23df9c3195ef",                        [{"hovertemplate":"%{x:.2f} h\u003cbr\u003e%{y:.0f} ppm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#257de0","size":6},"mode":"markers","x":{"dtype":"f8","bdata":"GqAY8RxNIMB3cY0WLCMgwKqFBHh28h\u002fAZCjuwpSeH8Agy9cNs0ofwNptwVjR9h7AlhCro++iHsBSs5TuDU8ewA1Wfjks+x3AyfhnhEqnHcCEm1HPaFMdwEA+OxqH\u002fxzA+uAkZaWrHMC2gw6ww1ccwHAm+PrhAxzALMnhRQCwG8Dna8uQHlwbwKMOtds8CBvAXrGeJlu0GsAaVIhxeWAawNb2cbyXDBrAkJlbB7a4GcBMPEVS1GQZwAbfLp3yEBnAwoEY6BC9GMB9JAIzL2kYwDnH631NFRjA9GnVyGvBF8CvDL8Tim0XwGqvqF6oGRfAJVKSqcbFFsDi9Hv05HEWwJ2XZT8DHhbAWDpPiiHKFcAU3TjVP3YVwM9\u002fIiBeIhXAiiIMa3zOFMBGxfW1mnoUwABo3wC5JhTAuwrJS9fSE8B2rbKW9X4TwDJQnOETKxPA7fKFLDLXEsColW93UIMSwGU4WcJuLxLAINtCDY3bEcDcfSxYq4cRwJcgFqPJMxHAUsP\u002f7effEMANZuk4BowQwMgI04MkOBDABld5nYXID8B8nEwzwiAPwPThH8n+eA7AayfzXjvRDcDibMb0dykNwFiymYq0gQzAzvdsIPHZC8BFPUC2LTILwL2CE0xqigrANMjm4abiCcCqDbp34zoJwB9TjQ0gkwjAlphgo1zrB8AN3jM5mUMHwIMjB8\u002fVmwbA+mjaZBL0BcBxrq36TkwFwOjzgJCLpATAXjlUJsj8A8DUfie8BFUDwEvE+lFBrQLAwgnO530FAsA5T6F9ul0BwK+UdBP3tQDAJtpHqTMOAMA4PzZ+4Mz+vyfK3KlZff2\u002fElWD1dIt\u002fL8A4CkBTN76v+5q0CzFjvm\u002f2\u002fV2WD4\u002f+L\u002fIgB2Et+\u002f2v7YLxK8woPW\u002fo5Zq26lQ9L+QIREHIwHzv36stzKcsfG\u002fajdeXhVi8L+whAkUHSXuv4maVmsPhuu\u002fZLCjwgHn6L8\u002fxvAZ9EfmvxncPXHmqOO\u002f9PGKyNgJ4b+eD7A\u002fltXcv1I7Su56l9e\u002fB2fknF9Z0r94Jf2WiDbKv8L5YuijdL+\u002fLFGXRW34pL8sUZdFbfikP8L5YuijdL8\u002feCX9log2yj8HZ+ScX1nSP1I7Su56l9c\u002fng+wP5bV3D\u002f08YrI2AnhPxncPXHmqOM\u002fP8bwGfRH5j9ksKPCAefoP4maVmsPhus\u002fsIQJFB0l7j9qN15eFWLwP36stzKcsfE\u002fkCERByMB8z+jlmrbqVD0P7YLxK8woPU\u002fyIAdhLfv9j\u002fb9XZYPj\u002f4P+5q0CzFjvk\u002fAOApAUze+j8SVYPV0i38PyfK3KlZff0\u002fOD82fuDM\u002fj8m2kepMw4AQK+UdBP3tQBAOU+hfbpdAUDCCc7nfQUCQEvE+lFBrQJA1H4nvARVA0BeOVQmyPwDQOjzgJCLpARAca6t+k5MBUD6aNpkEvQFQIMjB8\u002fVmwZADd4zOZlDB0CWmGCjXOsHQB9TjQ0gkwhAqg26d+M6CUA0yObhpuIJQL2CE0xqigpART1Ati0yC0DO92wg8dkLQFiymYq0gQxA4mzG9HcpDUBrJ\u002fNeO9ENQPThH8n+eA5AfJxMM8IgD0AGV3mdhcgPQMgI04MkOBBADWbpOAaMEEBSw\u002f\u002ft598QQJcgFqPJMxFA3H0sWKuHEUAg20INjdsRQGU4WcJuLxJAqJVvd1CDEkDt8oUsMtcSQDJQnOETKxNAdq2ylvV+E0C7CslL19ITQABo3wC5JhRARsX1tZp6FECKIgxrfM4UQM9\u002fIiBeIhVAFN041T92FUBYOk+KIcoVQJ2XZT8DHhZA4vR79ORxFkAlUpKpxsUWQGqvqF6oGRdArwy\u002fE4ptF0D0adXIa8EXQDnH631NFRhAfSQCMy9pGEDCgRjoEL0YQAbfLp3yEBlATDxFUtRkGUCQmVsHtrgZQNb2cbyXDBpAGlSIcXlgGkBesZ4mW7QaQKMOtds8CBtA52vLkB5cG0AsyeFFALAbQHAm+PrhAxxAtoMOsMNXHED64CRlpascQEA+OxqH\u002fxxAhJtRz2hTHUDJ+GeESqcdQA1Wfjks+x1AUrOU7g1PHkCWEKuj76IeQNptwVjR9h5AIMvXDbNKH0BkKO7ClJ4fQKqFBHh28h9Ad3GNFiwjIEAaoBjxHE0gQA=="},"y":{"dtype":"f8","bdata":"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"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"quiver":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"quiver"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternarygl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternarygl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","map":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Time from mid-transit (hours)"},"gridcolor":"#e4e4e4"},"yaxis":{"title":{"text":"Relative flux (ppm)"},"gridcolor":"#e4e4e4"},"margin":{"l":60,"r":20,"t":40,"b":50},"font":{"color":"#191919"},"legend":{"orientation":"h","y":1.12},"height":340},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('25bb8e01-5685-4848-92bb-23df9c3195ef');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+<div class="table-responsive">
+<table class="table sortable caption-top table-sm table-striped small">
+<caption>Vetting checklist of detection 231559817-02</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Check
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Result
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Value
+</button></th>
+<th data-quarto-table-cell-role="th" scope="col"><button type="button">
+Meaning
+</button></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>odd even</td>
+<td>pass</td>
+<td>0.58</td>
+<td>odd/even depth difference in sigma</td>
+</tr>
+<tr class="even">
+<td>secondary eclipse</td>
+<td>pass</td>
+<td>-9.38</td>
+<td>depth at the secondary phase in sigma</td>
+</tr>
+<tr class="odd">
+<td>transit count</td>
+<td>pass</td>
+<td>90.00</td>
+<td>transits with enough data</td>
+</tr>
+<tr class="even">
+<td>duration consistency</td>
+<td>not available</td>
+<td>not available</td>
+<td>observed duration / longest circular-orbit duration</td>
+</tr>
+<tr class="odd">
+<td>per transit snr</td>
+<td>pass</td>
+<td>1.30</td>
+<td>median SNR per transit; strongest transit holds 3% of SNR</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script>
+document.querySelectorAll("table.sortable").forEach((table) => {
+  const heads = [...table.querySelectorAll("thead th")];
+  heads.forEach((head, column) => {
+    head.querySelector("button").addEventListener("click", () => {
+      const ascending = head.getAttribute("aria-sort") !== "ascending";
+      heads.forEach((other) => other.removeAttribute("aria-sort"));
+      head.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      const body = table.tBodies[0];
+      const text = (row) => row.cells[column].textContent.trim();
+      const compare = (a, b) => {
+        const [x, y] = [text(a), text(b)];
+        const numeric = x !== "" && y !== "" && !isNaN(x) && !isNaN(y);
+        return numeric ? x - y : x.localeCompare(y);
+      };
+      const rows = [...body.rows].sort(compare);
+      if (!ascending) rows.reverse();
+      body.append(...rows);
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/marcelorodriguesdev\.github\.io\/tess-transit-search\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Independent analysis. Detections are candidates, not confirmed planets.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
