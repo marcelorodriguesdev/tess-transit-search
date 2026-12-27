@@ -32,6 +32,7 @@ class DownloadConfig:
     flux_column: str
     search_cadence_s: int
     max_workers: int
+    tce_max_workers: int
     timeout_s: float
     toi_url: str
     tce_index_url: str

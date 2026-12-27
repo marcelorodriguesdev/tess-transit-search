@@ -26,6 +26,7 @@ from src.preprocess import (
 from src.search import HOURS_PER_DAY, Detection, search_target
 
 LOGGER = logging.getLogger(__name__)
+MAST_QUERY_URL = "https://mast.stsci.edu/api/v0/invoke"
 DETECTION_COLUMNS = [
     "detection_id",
     "tic_id",
@@ -96,7 +97,11 @@ class ProjectPaths:
 
 
 def load_targets(
-    paths: ProjectPaths, toi_table: pd.DataFrame, config: Config, reselect: bool
+    paths: ProjectPaths,
+    toi_table: pd.DataFrame,
+    config: Config,
+    today: date,
+    reselect: bool,
 ) -> pd.DataFrame:
     """Read the target list, or build it from the selection rule.
 
@@ -108,6 +113,8 @@ def load_targets(
         ExoFOP TOI table.
     config : Config
         Analysis configuration.
+    today : date
+        Date of the archive queries.
     reselect : bool
         Build a new list even if one exists.
 
@@ -126,6 +133,8 @@ def load_targets(
         config.download.max_workers,
     )
     targets.to_csv(paths.targets, index=False)
+    excerpt = "SPOC sector lists for the target selection and light-curve search"
+    record_accesses(paths.access_log, [(MAST_QUERY_URL, excerpt, today)])
     return targets
 
 
@@ -507,7 +516,7 @@ def run_full(
         Skip the injection-recovery test and keep its previous outputs.
     """
     toi_table = fetch_toi_table(paths, config, today, refresh=False)
-    targets = load_targets(paths, toi_table, config, reselect)
+    targets = load_targets(paths, toi_table, config, today, reselect)
     shutil.rmtree(paths.results / "folded", ignore_errors=True)
     tables = analyze(paths, targets, toi_table, config, today, refresh=False)
     curves = tables.pop("light_curves")
@@ -573,6 +582,8 @@ def run_incremental(paths: ProjectPaths, config: Config, today: date) -> bool:
         LOGGER.info("No new SPOC sectors")
         return False
     LOGGER.info("New sectors: %s", new)
+    excerpt = f"SPOC sector lists of {len(known)} stars"
+    record_accesses(paths.access_log, [(MAST_QUERY_URL, excerpt, today)])
     toi_table = fetch_toi_table(paths, config, today, refresh=True)
     all_targets = pd.read_csv(paths.targets)
     targets = all_targets[all_targets["tic_id"].isin(new)]

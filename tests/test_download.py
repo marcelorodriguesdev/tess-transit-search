@@ -1,4 +1,5 @@
 import io
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 import numpy as np
@@ -133,6 +134,7 @@ class FakeProduct:
 def test_download_light_curves_builds_inventory(tmp_path, monkeypatch, config):
     name = "tess1-s0007-0000000000000001-0120-s_lc.fits"
     product = FakeProduct(f"mast:TESS/product/{name}", tmp_path / name)
+    monkeypatch.setattr(download, "ProcessPoolExecutor", ThreadPoolExecutor)
     monkeypatch.setattr(download.lk, "search_lightcurve", lambda *a, **k: [product])
     table = download.download_all_light_curves([1], tmp_path, config.download)
     assert table.loc[0, ["sector", "cadence_s", "n_points"]].tolist() == [7, 120, 3]

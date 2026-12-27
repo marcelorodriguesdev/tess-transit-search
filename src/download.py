@@ -5,7 +5,7 @@ import re
 import shutil
 import ssl
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
@@ -370,7 +370,8 @@ def download_all_light_curves(
     pandas.DataFrame
         Inventory of files, sorted by star, sector and cadence (seconds).
     """
-    with ThreadPoolExecutor(settings.max_workers) as pool:
+    # Lightkurve replaces sys.stdout while it downloads, so threads are not safe.
+    with ProcessPoolExecutor(settings.max_workers) as pool:
         jobs = [
             pool.submit(download_light_curves, tic, raw_dir, settings)
             for tic in tic_ids
@@ -455,7 +456,7 @@ def fetch_tce_table(
     download_file(settings.tce_index_url, index, settings.timeout_s)
     links = list_tce_files(index.read_text(encoding="utf-8"), sectors)
     urls = [urljoin(settings.archive_root_url, link) for link in links]
-    with ThreadPoolExecutor(settings.max_workers) as pool:
+    with ThreadPoolExecutor(settings.tce_max_workers) as pool:
         jobs = [
             pool.submit(
                 download_file,

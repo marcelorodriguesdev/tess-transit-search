@@ -128,9 +128,9 @@ def test_load_targets_can_reselect(archive, config, monkeypatch):
     chosen = pd.DataFrame({"tic_id": [5]})
     monkeypatch.setattr(download, "eligible_stars", lambda *a: None)
     monkeypatch.setattr(download, "select_targets", lambda *a: chosen)
-    kept = run_all.load_targets(archive, None, config, reselect=False)
+    kept = run_all.load_targets(archive, None, config, TODAY, reselect=False)
     assert kept["tic_id"].tolist() == [TIC]
-    fresh = run_all.load_targets(archive, None, config, reselect=True)
+    fresh = run_all.load_targets(archive, None, config, TODAY, reselect=True)
     assert fresh["tic_id"].tolist() == [5]
 
 

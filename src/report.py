@@ -3,6 +3,7 @@
 import html
 import json
 import platform
+from dataclasses import asdict
 from datetime import date
 from importlib import metadata
 from pathlib import Path
@@ -472,3 +473,85 @@ def format_detections(detections: pd.DataFrame) -> pd.DataFrame:
             "Match": detections["match_name"].fillna(""),
         }
     )
+
+
+def display_text(value: float, digits: int) -> str:
+    """Format a number, or state that it is not available.
+
+    Parameters
+    ----------
+    value : float
+        Number in any unit.
+    digits : int
+        Decimal places.
+
+    Returns
+    -------
+    str
+        Rounded number, or ``not available`` for NaN.
+    """
+    return "not available" if pd.isna(value) else f"{value:.{digits}f}"
+
+
+def candidate_checklist(vetting: pd.DataFrame, detection_id: str) -> pd.DataFrame:
+    """Build the checklist shown on one candidate card.
+
+    Parameters
+    ----------
+    vetting : pandas.DataFrame
+        Vetting table.
+    detection_id : str
+        Detection identifier.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Check, result, value and meaning.
+    """
+    rows = vetting[vetting["detection_id"] == detection_id]
+    return pd.DataFrame(
+        {
+            "Check": rows["check"].str.replace("_", " "),
+            "Result": rows["result"],
+            "Value": rows["value"].map(lambda value: display_text(value, 2)),
+            "Meaning": rows["detail"],
+        }
+    )
+
+
+def settings_table(settings: object) -> pd.DataFrame:
+    """List the parameters of one configuration section.
+
+    Parameters
+    ----------
+    settings : object
+        Dataclass instance from :mod:`src.config`; units are in the names.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Parameter names and values as text.
+    """
+    values = asdict(settings)
+    return pd.DataFrame(
+        {"Parameter": list(values), "Value": [str(v) for v in values.values()]}
+    )
+
+
+def reference_page(markdown: str) -> str:
+    """Remove the top heading of ``references.md`` for the site page.
+
+    Parameters
+    ----------
+    markdown : str
+        Content of ``references/references.md``.
+
+    Returns
+    -------
+    str
+        Markdown without the first level-one heading.
+    """
+    lines = markdown.splitlines()
+    if lines and lines[0].startswith("# "):
+        lines = lines[1:]
+    return "\n".join(lines).strip()

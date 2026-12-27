@@ -95,3 +95,24 @@ def test_sortable_table_escapes_content(detections):
     assert "&lt;b&gt;" in markup and "<caption>Cap" in markup
     shown = report.format_detections(detections)
     assert shown.loc[0, "Match"] == "" and shown.loc[0, "Depth (ppm)"] == "500"
+
+
+def test_site_helpers(config):
+    assert report.display_text(float("nan"), 1) == "not available"
+    assert report.display_text(1.26, 1) == "1.3"
+    vetting = pd.DataFrame(
+        {
+            "detection_id": ["1-01", "2-01"],
+            "check": ["odd_even", "odd_even"],
+            "result": ["pass", "fail"],
+            "value": [1.0, 5.0],
+            "detail": ["sigma", "sigma"],
+        }
+    )
+    card = report.candidate_checklist(vetting, "2-01")
+    assert card[["Check", "Result", "Value"]].values.tolist() == [
+        ["odd even", "fail", "5.00"]
+    ]
+    table = report.settings_table(config.crossmatch)
+    assert "period_tolerance_relative" in table["Parameter"].tolist()
+    assert report.reference_page("# Title\n\nText\n") == "Text"

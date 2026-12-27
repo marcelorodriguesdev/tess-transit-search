@@ -13,7 +13,8 @@ download:
   author: SPOC
   flux_column: pdcsap_flux
   search_cadence_s: 120       # 20 s products are saved but not searched twice
-  max_workers: 5
+  max_workers: 5              # MAST queries and light curves
+  tce_max_workers: 2          # archive.stsci.edu refuses many connections
   timeout_s: 120              # for direct HTTP downloads
   toi_url: "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"
   tce_index_url: "https://archive.stsci.edu/tess/bulk_downloads/bulk_downloads_tce.html"
@@ -51,7 +52,8 @@ search:
 crossmatch:
   period_tolerance_relative: 0.005
   epoch_tolerance_durations: 1.0
-  period_ratios: [1.0, 0.5, 2.0, 0.3333333333, 3.0]
+  # detected / catalog; the small ratios cover catalog periods above 13 days
+  period_ratios: [1.0, 0.5, 2.0, 0.3333333333, 3.0, 0.25, 0.2]
 
 injection:
   period_edges_days: [0.5, 1.5, 4.0, 8.0, 13.0]
