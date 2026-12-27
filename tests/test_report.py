@@ -74,14 +74,14 @@ def test_completeness_matrix_labels(completeness):
 
 def test_interactive_figures(detections, completeness):
     figure = report.interactive_detections(detections)
-    assert len(figure.data) == 3
+    assert [trace.showlegend for trace in figure.data] == [None, None, None, False]
     heat = report.interactive_completeness(completeness)
     assert heat.data[0].customdata.shape == (3, 2, 3)
     fold = report.interactive_fold(
         pd.DataFrame({"phase": [0.0, 0.5], "flux_ppm": [-100.0, 0.0]}), 2.0
     )
     assert max(fold.data[0].x) == 24.0
-    assert report.style_plotly(fold, 100).layout.height == 100
+    assert report.style_plotly(fold, 100, "Data").layout.height == 100
 
 
 def test_detection_limits(completeness):
