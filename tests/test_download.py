@@ -224,3 +224,17 @@ def test_download_product_deletes_incomplete_file(tmp_path):
     with pytest.raises(download.LightkurveError):
         download.download_product(Broken(), "mast:x/a_lc.fits", tmp_path, "f")
     assert not path.exists()
+
+
+def test_reliable_sector_query_retries_service_errors(monkeypatch, config):
+    monkeypatch.setattr(download.time, "sleep", lambda seconds: None)
+    results = iter([download.RemoteServiceError("Request failed"), [1, 2]])
+
+    def query(tic, cadence):
+        result = next(results)
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    monkeypatch.setattr(download, "query_spoc_sectors", query)
+    assert download.reliable_sector_query(config.download)(5, 120) == [1, 2]

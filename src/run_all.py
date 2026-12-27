@@ -127,7 +127,7 @@ def load_targets(
         return pd.read_csv(paths.targets)
     targets = download.select_targets(
         download.eligible_stars(toi_table, config.selection),
-        download.query_spoc_sectors,
+        download.reliable_sector_query(config.download),
         config.selection,
         config.random_seed,
         config.download.max_workers,
@@ -576,7 +576,9 @@ def run_incremental(paths: ProjectPaths, config: Config, today: date) -> bool:
     """
     known = monitor.read_manifest(paths.manifest)
     new = monitor.find_new_sectors(
-        known, download.query_spoc_sectors, config.download.search_cadence_s
+        known,
+        download.reliable_sector_query(config.download),
+        config.download.search_cadence_s,
     )
     if not new:
         LOGGER.info("No new SPOC sectors")

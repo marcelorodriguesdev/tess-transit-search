@@ -17,6 +17,7 @@ import certifi
 import lightkurve as lk
 import numpy as np
 import pandas as pd
+from astroquery.exceptions import RemoteServiceError
 from astroquery.mast import Observations
 from lightkurve.utils import LightkurveError
 from requests import PreparedRequest, RequestException, Response, Session
@@ -59,7 +60,7 @@ DOWNLOAD_ENDPOINT = "https://mast.stsci.edu/api/v0.1/Download/file?uri="
 USER_AGENT = "tess-transit-search"
 
 
-RETRYABLE_ERRORS = (RequestException, OSError, LightkurveError)
+RETRYABLE_ERRORS = (RequestException, OSError, LightkurveError, RemoteServiceError)
 
 
 class TimeoutAdapter(HTTPAdapter):
@@ -94,6 +95,20 @@ def limit_waiting_time(sessions: list[Session], timeout_s: float) -> None:
     """
     for session in sessions:
         session.mount("https://", TimeoutAdapter(timeout_s))
+
+
+def limit_mast_waiting_time(timeout_s: float) -> None:
+    """Apply a time limit to the MAST sessions of Astroquery.
+
+    Parameters
+    ----------
+    timeout_s : float
+        Longest wait without an answer, in seconds.
+    """
+    limit_waiting_time(
+        [Observations._session, Observations._portal_api_connection._session],
+        timeout_s,
+    )
 
 
 def retry[T](action: Callable[[], T], label: str, attempts: int, wait_s: float) -> T:
@@ -294,6 +309,34 @@ def query_spoc_sectors(tic_id: int, cadence_s: int) -> list[int]:
     return sorted(sectors)
 
 
+def reliable_sector_query(
+    settings: DownloadConfig,
+) -> Callable[[int, int], list[int]]:
+    """Build a sector query with a time limit and retries.
+
+    Parameters
+    ----------
+    settings : DownloadConfig
+        Time limit (seconds), attempts and pause (seconds).
+
+    Returns
+    -------
+    callable
+        Function with the arguments of :func:`query_spoc_sectors`.
+    """
+    limit_mast_waiting_time(settings.timeout_s)
+
+    def query(tic_id: int, cadence_s: int) -> list[int]:
+        return retry(
+            partial(query_spoc_sectors, tic_id, cadence_s),
+            f"TIC {tic_id} sectors",
+            settings.attempts,
+            settings.retry_wait_s,
+        )
+
+    return query
+
+
 def select_targets(
     stars: pd.DataFrame,
     query: Callable[[int, int], list[int]],
@@ -424,10 +467,7 @@ def download_light_curves(
     list of dict
         Inventory rows: sector, cadence (seconds), points, flux column and file.
     """
-    limit_waiting_time(
-        [Observations._session, Observations._portal_api_connection._session],
-        settings.timeout_s,
-    )
+    limit_mast_waiting_time(settings.timeout_s)
     label = f"TIC {tic_id}"
     limits = (settings.attempts, settings.retry_wait_s)
     found = retry(
