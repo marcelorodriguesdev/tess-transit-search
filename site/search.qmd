@@ -1,0 +1,100 @@
+---
+title: "Search results"
+---
+
+```{python}
+#| label: setup
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+from IPython.display import HTML, Markdown
+
+ROOT = Path("..").resolve()
+sys.path.insert(0, str(ROOT))
+from src import report
+from src.config import load_config
+
+RESULTS = ROOT / "results"
+config = load_config(ROOT / "config" / "search.yml")
+detections = pd.read_csv(RESULTS / "detections.csv")
+completeness = pd.read_csv(RESULTS / "completeness.csv")
+summary = json.loads((RESULTS / "summary.json").read_text())
+```
+
+## Detections
+
+Hover over a point for details. Drag to zoom and double-click to reset.
+
+```{python}
+#| label: fig-detections
+#| fig-cap: "Depth and period of every detection, by catalog status."
+report.interactive_detections(detections)
+```
+
+Select a heading to sort the table. SDE is the detection statistic. T0 is in BJD_TDB.
+
+```{python}
+#| label: detections-table
+HTML(report.sortable_table(report.format_detections(detections), "All detections"))
+```
+
+## Cross-match summary
+
+```{python}
+#| label: crossmatch
+rows = "\n".join(
+    f"| {name} | {count} |" for name, count in summary["classification_counts"].items()
+)
+Markdown(f"| Status | Detections |\n|---|---|\n{rows}")
+```
+
+A match can be a harmonic. In that case the detected period is a simple multiple or
+fraction of the catalog period.
+
+## Completeness
+
+Synthetic transits were injected into the same light curves before detrending. Known
+detections were removed first. The search then ran with the production settings.
+
+```{python}
+#| label: fig-completeness
+#| fig-cap: "Recovered fraction by injected period and depth. Hover for 95% intervals."
+report.interactive_completeness(completeness)
+```
+
+```{python}
+#| label: limits
+target = config.injection.detection_limit_completeness
+limits = report.detection_limits(completeness, target)
+lines = "\n".join(
+    f"| {row.period_min_days:g}–{row.period_max_days:g} | "
+    + (
+        "not reached in the tested range"
+        if pd.isna(row.depth_limit_ppm)
+        else f"{row.depth_limit_ppm:.0f}"
+    )
+    + " |"
+    for row in limits.itertuples()
+)
+Markdown(
+    f"Shallowest depth bin with at least {target:.0%} recovery, when every deeper bin "
+    f"also reaches it:\n\n| Period (days) | Depth limit (ppm) |\n|---|---|\n{lines}"
+)
+```
+
+These limits are averages over 20 different stars, and each cell has few injections,
+so the intervals are wide. Recovery differs strongly between stars. It is zero for
+some of them, so the limits above do not apply to those stars. Active stars lose much
+of their data when a long variability signal is removed before the injection.
+
+```{python}
+#| label: by-star
+injections = pd.read_csv(RESULTS / "injections.csv")
+HTML(
+    report.sortable_table(
+        report.recovery_by_star(injections), "Recovered injections by star"
+    )
+)
+```

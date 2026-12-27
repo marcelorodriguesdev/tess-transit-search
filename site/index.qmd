@@ -1,0 +1,62 @@
+---
+title: "Independent search for transit-like signals in TESS data"
+---
+
+```{python}
+#| label: setup
+import json
+import sys
+from pathlib import Path
+
+from IPython.display import Markdown
+
+ROOT = Path("..").resolve()
+sys.path.insert(0, str(ROOT))
+summary = json.loads((ROOT / "results" / "summary.json").read_text())
+counts = summary["classification_counts"]
+vetting = summary["vetting_counts"]
+```
+
+This project searches the SPOC light curves of a fixed list of stars for periodic
+dips. It compares every signal with the TESS Objects of Interest (TOI) list and with
+the TESS threshold-crossing events (TCEs). It then applies vetting checks to signals
+that match neither list.
+
+::: {.callout-important}
+## Main caveat
+
+Most detections are expected to be known signals or false positives. The target list
+contains only stars that already host a TOI. A detection without a catalog match is a
+candidate that needs follow-up. This project claims no discovery.
+:::
+
+```{python}
+#| label: numbers
+Markdown(
+    f"""
+| Quantity | Value |
+|---|---|
+| Stars searched | {summary["n_targets"]} |
+| Stars with at least one detection | {summary["n_targets_with_detection"]} |
+| Detections | {summary["n_detections"]} |
+| Match a known TOI | {counts["matches a known TOI"]} |
+| Match a known TCE | {counts["matches a known TCE"]} |
+| New (no catalog match) | {counts["new"]} |
+| New, requires follow-up | {vetting.get("requires follow-up", 0)} |
+| New, rejected by checks | {vetting.get("rejected by checks", 0)} |
+| Date of the run | {summary["run_date"]} |
+| Latest change in the TOI table | {summary["toi_table_date"]} |
+| Search profile | {summary["search_profile"]} |
+"""
+)
+```
+
+## Pages
+
+- [Search](search.qmd): detections, cross-match and completeness.
+- [Candidates](candidates.qmd): checks on each detection without a catalog match.
+- [Methods](methods.qmd): every setting, version and seed.
+- [References](references.qmd): sources with access dates.
+
+This analysis is independent. Nothing was submitted to Planet Hunters TESS or
+Zooniverse.

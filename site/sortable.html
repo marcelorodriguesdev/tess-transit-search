@@ -1,0 +1,22 @@
+<script>
+document.querySelectorAll("table.sortable").forEach((table) => {
+  const heads = [...table.querySelectorAll("thead th")];
+  heads.forEach((head, column) => {
+    head.querySelector("button").addEventListener("click", () => {
+      const ascending = head.getAttribute("aria-sort") !== "ascending";
+      heads.forEach((other) => other.removeAttribute("aria-sort"));
+      head.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      const body = table.tBodies[0];
+      const text = (row) => row.cells[column].textContent.trim();
+      const compare = (a, b) => {
+        const [x, y] = [text(a), text(b)];
+        const numeric = x !== "" && y !== "" && !isNaN(x) && !isNaN(y);
+        return numeric ? x - y : x.localeCompare(y);
+      };
+      const rows = [...body.rows].sort(compare);
+      if (!ascending) rows.reverse();
+      body.append(...rows);
+    });
+  });
+});
+</script>

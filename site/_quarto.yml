@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: _site
+  # The pages read results/ and call src/ from the repository root.
+  execute-dir: project
+
+website:
+  title: "TESS transit search"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: search.qmd
+        text: Search
+      - href: candidates.qmd
+        text: Candidates
+      - href: methods.qmd
+        text: Methods
+      - href: references.qmd
+        text: References
+  page-footer: "Independent analysis. Detections are candidates, not confirmed planets."
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    lang: en
+    include-after-body: sortable.html
+    css: styles.css
+
+execute:
+  echo: false
+  # Library warnings print local paths. Errors still stop the build.
+  warning: false
+
+jupyter: python3

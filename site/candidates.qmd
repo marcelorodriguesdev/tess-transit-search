@@ -1,0 +1,73 @@
+---
+title: "Detections without a catalog match"
+---
+
+```{python}
+#| label: setup
+import sys
+from pathlib import Path
+
+import pandas as pd
+from IPython.display import HTML, Markdown, display
+
+ROOT = Path("..").resolve()
+sys.path.insert(0, str(ROOT))
+from src import report
+from src.config import load_config
+from src.crossmatch import NEW
+
+RESULTS = ROOT / "results"
+limit = load_config(ROOT / "config" / "search.yml").vetting.variability_duty_cycle
+detections = pd.read_csv(RESULTS / "detections.csv")
+vetting = pd.read_csv(RESULTS / "vetting.csv")
+new = detections[detections["classification"] == NEW]
+```
+
+These signals match no TOI and no TCE within the tolerances. **They are candidates,
+not planets.** Common causes are stellar variability, residual instrument noise,
+eclipsing binaries, contamination by nearby stars, and leftovers of a deeper known
+signal in the same star.
+
+The status "requires follow-up" means only that no check failed.
+
+```{python}
+#| label: cards
+#| output: asis
+if new.empty:
+    display(Markdown("The search produced no detection without a catalog match."))
+for row in new.itertuples():
+    status = vetting.loc[vetting["detection_id"] == row.detection_id, "status"].iloc[0]
+    note = row.same_period_other_epoch
+    related = "" if pd.isna(note) else (
+        f"\n\nSame period as {note}, at another phase. It can be a secondary eclipse "
+        "or a residual of that signal."
+    )
+    checks = vetting[vetting["detection_id"] == row.detection_id].set_index("check")
+    warning = report.variability_note(
+        row.period_days,
+        row.duration_hours,
+        checks.loc["secondary_eclipse", "value"],
+        limit,
+    )
+    warning = f"\n\n**Caution:** {warning}" if warning else ""
+    display(
+        Markdown(
+            f"## TIC {row.tic_id}, detection {row.detection_id}\n\n"
+            f"**Status: {status}**\n\n"
+            f"Period {row.period_days:.5f} d, T0 {row.t0_bjd_tdb:.4f} BJD_TDB, "
+            f"duration {row.duration_hours:.2f} h, depth {row.depth_ppm:.0f} ppm, "
+            f"SNR {row.snr:.1f}, SDE {row.sde:.1f}, {row.n_transits} transits, "
+            f"sectors {row.sectors}.{related}{warning}"
+        )
+    )
+    folded = pd.read_csv(RESULTS / "folded" / f"{row.detection_id}.csv")
+    display(report.interactive_fold(folded, row.period_days))
+    display(
+        HTML(
+            report.sortable_table(
+                report.candidate_checklist(vetting, row.detection_id),
+                f"Vetting checklist of detection {row.detection_id}",
+            )
+        )
+    )
+```

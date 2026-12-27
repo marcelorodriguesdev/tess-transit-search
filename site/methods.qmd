@@ -1,0 +1,154 @@
+---
+title: "Methods"
+---
+
+```{python}
+#| label: setup
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+from IPython.display import HTML, Markdown
+
+ROOT = Path("..").resolve()
+sys.path.insert(0, str(ROOT))
+from src import report
+from src.config import load_config
+
+config = load_config(ROOT / "config" / "search.yml", profile="production")
+summary = json.loads((ROOT / "results" / "summary.json").read_text())
+
+
+def show(section, caption):
+    return HTML(report.sortable_table(report.settings_table(section), caption))
+```
+
+The tables on this page are read from `config/search.yml` when the site is built.
+
+## Target selection
+
+The source is the ExoFOP table of TESS Objects of Interest (Exoplanet Follow-up
+Observing Program, 2026). Guerrero et al. (2021) describe that catalog. Stars brighter than the magnitude limit are put
+in a random order with a fixed seed. MAST is then queried for each star in that order.
+The first 20 stars with an accepted number of SPOC sectors form the target list.
+
+The upper limit on the number of sectors only bounds the computing time. It biases the
+sample against stars near the ecliptic poles, which TESS observes most often.
+
+```{python}
+#| label: selection
+show(config.selection, "Selection rule")
+```
+
+```{python}
+#| label: targets
+targets = pd.read_csv(ROOT / "config" / "targets.csv")
+HTML(report.sortable_table(targets.fillna("not available"), "Target list"))
+```
+
+## Data and preprocessing
+
+TESS is described by Ricker et al. (2014) and the SPOC pipeline by Jenkins et al.
+(2016). All SPOC light curves (TESS Team, 2021) of each star are downloaded with
+Lightkurve (Lightkurve Collaboration et al., 2018) and Astroquery (Ginsburg et al.,
+2019). The search uses the
+PDCSAP flux at 120 s cadence. The 20 s products are saved but not searched, because
+they contain the same photons.
+
+1. Keep cadences with quality flag 0 and finite flux.
+2. Divide each sector by its median.
+3. Remove slow trends with a Savitzky-Golay filter (Lightkurve `flatten`).
+4. Remove the edges of each continuous segment and upward outliers.
+5. Average the flux in bins.
+
+The search has two passes. Pass 1 uses no mask. Pass 2 repeats the detrending with the
+signals of pass 1 masked, so that the filter does not remove them. No catalog
+ephemeris enters the search.
+
+```{python}
+#| label: preprocess
+show(config.preprocess, "Preprocessing settings")
+```
+
+## Search and detection statistic
+
+The search uses the Box Least Squares method (Kovács et al., 2002) in
+Astropy (The Astropy Collaboration et al., 2022). The
+detection statistic is the **signal detection efficiency (SDE)**. A running median
+removes the trend of the periodogram with period. The SDE is the peak height above the
+mean of the residual, in units of its standard deviation.
+
+A detection must also exceed a signal-to-noise ratio (SNR) limit and a minimum number
+of transits. The SNR is the mean depth divided by its uncertainty. The uncertainty
+comes from the out-of-transit scatter averaged over one transit duration, so it
+includes correlated noise on that time scale.
+
+The strongest signal is removed and the search is repeated, up to the limit below.
+
+```{python}
+#| label: search
+show(config.search, "Search grid and thresholds")
+```
+
+## Cross-match
+
+A detection matches a catalog signal when the period agrees within the relative
+tolerance, or within that tolerance of a listed ratio, and the predicted transit times
+agree within the epoch tolerance. The epoch tolerance is in units of the longer
+transit duration. The TOI list is tested first and the TCE list second. The TCE list
+joins the single-sector files of the observed sectors with every multi-sector file
+that covers them.
+
+The ratios 1/4 and 1/5 were added after a trial run. The trial detected a signal at
+one fifth of the 50.69-day period of TOI-2425.01 and labeled it new. The search stops
+at 13 days, so it can find such a planet only at a fraction of its period. More ratios
+also raise the probability of a chance match.
+
+```{python}
+#| label: crossmatch
+show(config.crossmatch, "Cross-match tolerances")
+```
+
+## Injection-recovery
+
+Trapezoidal transits are multiplied into the light curves before detrending. Signals
+already detected are removed first. Period and depth are log-uniform inside each cell,
+and duration and phase are uniform. The complete two-pass search then runs. An
+injection counts as recovered when the strongest signal passes the thresholds and
+matches the injected period (ratio 1) and epoch.
+
+```{python}
+#| label: injection
+show(config.injection, "Injection settings")
+```
+
+## Vetting
+
+| Check | Passes when |
+|---|---|
+| Odd/even | Odd and even transits have consistent depths |
+| Secondary eclipse | No significant dip at phase 0.5 |
+| Transit count | Enough transits were observed |
+| Duration consistency | The duration suits a circular orbit around the star |
+| Per-transit SNR | Several transits contribute to the signal |
+
+The secondary check examines only phase 0.5. It misses secondary eclipses of eccentric
+binaries. The project does not examine pixel data, so it cannot exclude contamination
+by nearby stars.
+
+```{python}
+#| label: vetting
+show(config.vetting, "Vetting limits")
+```
+
+## Seed and software
+
+```{python}
+#| label: versions
+rows = "\n".join(f"| {k} | {v} |" for k, v in summary["software_versions"].items())
+Markdown(
+    f"Random seed: **{summary['random_seed']}**. It controls the target order and the "
+    f"injections.\n\n| Software | Version |\n|---|---|\n{rows}"
+)
+```

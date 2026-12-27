@@ -1,0 +1,34 @@
+---
+title: "References"
+---
+
+```{python}
+#| label: setup
+import sys
+from pathlib import Path
+
+import pandas as pd
+from IPython.display import HTML, Markdown
+
+ROOT = Path("..").resolve()
+sys.path.insert(0, str(ROOT))
+from src import report
+
+Markdown(report.reference_page((ROOT / "references" / "references.md").read_text()))
+```
+
+## Access log
+
+```{python}
+#| label: access-log
+log = pd.read_csv(ROOT / "references" / "access_log.csv")
+shown = log.rename(
+    columns={
+        "url": "URL",
+        "access_date": "Access date",
+        "excerpt_used": "Content used",
+        "status": "Status",
+    }
+)
+HTML(report.sortable_table(shown, f"{len(log)} logged accesses"))
+```
