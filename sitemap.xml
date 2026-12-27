@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://marcelorodriguesdev.github.io/tess-transit-search/references.html</loc>
-    <lastmod>2026-12-27T05:40:00.428Z</lastmod>
-  </url>
-  <url>
     <loc>https://marcelorodriguesdev.github.io/tess-transit-search/index.html</loc>
-    <lastmod>2026-12-27T05:40:00.420Z</lastmod>
+    <lastmod>2026-12-27T15:23:07.424Z</lastmod>
   </url>
   <url>
     <loc>https://marcelorodriguesdev.github.io/tess-transit-search/candidates.html</loc>
-    <lastmod>2026-12-27T06:57:29.563Z</lastmod>
+    <lastmod>2026-12-27T15:23:07.424Z</lastmod>
   </url>
   <url>
     <loc>https://marcelorodriguesdev.github.io/tess-transit-search/search.html</loc>
-    <lastmod>2026-12-27T06:57:29.563Z</lastmod>
+    <lastmod>2026-12-27T15:23:07.424Z</lastmod>
   </url>
   <url>
     <loc>https://marcelorodriguesdev.github.io/tess-transit-search/methods.html</loc>
-    <lastmod>2026-12-27T06:58:27.449Z</lastmod>
+    <lastmod>2026-12-27T15:23:07.424Z</lastmod>
+  </url>
+  <url>
+    <loc>https://marcelorodriguesdev.github.io/tess-transit-search/references.html</loc>
+    <lastmod>2026-12-27T15:23:07.424Z</lastmod>
   </url>
 </urlset>
