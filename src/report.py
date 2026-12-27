@@ -12,8 +12,17 @@ import matplotlib as mpl
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
-from matplotlib.figure import Figure
 
+from src.chart_style import (
+    INK,
+    add_static_legend,
+    add_static_source,
+    label_static,
+    new_static_figure,
+    set_plotly_log_axis,
+    set_static_log_axis,
+    style_plotly,
+)
 from src.config import Config
 from src.crossmatch import KNOWN_TCE, KNOWN_TOI, NEW
 
@@ -22,10 +31,15 @@ CLASS_STYLES = {
     KNOWN_TCE: ("#f47230", "s", "square"),
     NEW: ("#00b894", "D", "diamond"),
 }
+CLASS_LABELS = {
+    KNOWN_TOI: "Known TOI",
+    KNOWN_TCE: "Known TCE",
+    NEW: "New, no catalog match",
+}
 SEQUENTIAL = ["#f3f7fd", "#a9cbf3", "#5b9fe8", "#257de0", "#134a8a"]
-INK = "#191919"
-MUTED = "#666666"
-GRID = "#e4e4e4"
+PERIOD_TICKS = (0.5, 1, 2, 5, 10)
+DEPTH_TICKS = (300, 1000, 3000, 10000)
+SOURCE = "Data: TESS SPOC, ExoFOP, MAST TCE"
 PACKAGES = (
     "lightkurve",
     "astropy",
@@ -36,7 +50,6 @@ PACKAGES = (
     "matplotlib",
     "plotly",
 )
-FIGURE_DPI = 160
 
 
 def software_versions() -> dict[str, str]:
@@ -111,27 +124,6 @@ def write_json(path: Path, content: dict[str, object]) -> None:
     path.write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
 
 
-def new_static_figure(width: float, height: float) -> tuple[Figure, mpl.axes.Axes]:
-    """Create a Matplotlib figure with recessive axes.
-
-    Parameters
-    ----------
-    width, height : float
-        Size in inches.
-
-    Returns
-    -------
-    tuple
-        Figure and axes.
-    """
-    figure = Figure(figsize=(width, height), dpi=FIGURE_DPI, layout="constrained")
-    axes = figure.add_subplot()
-    axes.spines[["top", "right"]].set_visible(False)
-    axes.spines[["left", "bottom"]].set_color(MUTED)
-    axes.tick_params(colors=MUTED)
-    return figure, axes
-
-
 def plot_detections(detections: pd.DataFrame, path: Path) -> None:
     """Save the depth-period diagram of all detections.
 
@@ -142,7 +134,7 @@ def plot_detections(detections: pd.DataFrame, path: Path) -> None:
     path : Path
         Output PNG.
     """
-    figure, axes = new_static_figure(8, 4.8)
+    figure, axes = new_static_figure(8, 5.6)
     for name, (color, marker, _) in CLASS_STYLES.items():
         rows = detections[detections["classification"] == name]
         axes.scatter(
@@ -153,19 +145,29 @@ def plot_detections(detections: pd.DataFrame, path: Path) -> None:
             marker=marker,
             edgecolor="white",
             linewidth=1.2,
-            label=f"{name} ({len(rows)})",
+            label=f"{CLASS_LABELS[name]} ({len(rows)})",
             zorder=3,
         )
-    axes.set(xscale="log", yscale="log")
-    axes.set_xlabel("Period (days)", color=INK)
-    axes.set_ylabel("Depth (ppm)", color=INK)
-    axes.set_title(
-        "Detections by catalog status (candidates, not confirmed planets)",
-        loc="left",
-        color=INK,
+    for row in detections[detections["classification"] == NEW].itertuples():
+        axes.annotate(
+            f"TIC {row.tic_id}",
+            (row.period_days, row.depth_ppm),
+            xytext=(9, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=9.5,
+            color=INK,
+        )
+    set_static_log_axis(axes, "x", PERIOD_TICKS)
+    set_static_log_axis(axes, "y", DEPTH_TICKS)
+    label_static(
+        axes,
+        "Transit depth and orbital period of the detections",
+        "Period [days]",
+        "Transit depth [ppm]",
     )
-    axes.grid(color=GRID, linewidth=0.6)
-    axes.legend(frameon=False, labelcolor=INK)
+    add_static_legend(axes, "Catalog status (candidates, not planets)", 3)
+    add_static_source(figure, SOURCE)
     figure.savefig(path)
 
 
@@ -212,7 +214,7 @@ def plot_completeness(completeness: pd.DataFrame, path: Path) -> None:
     counts = completeness.pivot(
         index="depth_min_ppm", columns="period_min_days", values="n_injected"
     )
-    figure, axes = new_static_figure(7.5, 5)
+    figure, axes = new_static_figure(7.5, 5.4)
     colors = mpl.colors.LinearSegmentedColormap.from_list("blues", SEQUENTIAL)
     image = axes.pcolormesh(
         matrix.to_numpy(), cmap=colors, vmin=0, vmax=1, edgecolor="white", linewidth=2
@@ -229,38 +231,17 @@ def plot_completeness(completeness: pd.DataFrame, path: Path) -> None:
         )
     axes.set_xticks(np.arange(len(periods)) + 0.5, periods)
     axes.set_yticks(np.arange(len(depths)) + 0.5, depths)
-    axes.set_xlabel("Injected period (days)", color=INK)
-    axes.set_ylabel("Injected depth (ppm)", color=INK)
-    axes.set_title("Injection-recovery completeness", loc="left", color=INK)
-    figure.colorbar(image, ax=axes, label="Recovered fraction")
-    figure.savefig(path)
-
-
-def style_plotly(figure: go.Figure, height: int) -> go.Figure:
-    """Apply the shared interactive layout.
-
-    Parameters
-    ----------
-    figure : plotly.graph_objects.Figure
-        Figure to modify.
-    height : int
-        Height in pixels.
-
-    Returns
-    -------
-    plotly.graph_objects.Figure
-        The same figure.
-    """
-    figure.update_layout(
-        template="plotly_white",
-        height=height,
-        margin={"l": 60, "r": 20, "t": 40, "b": 50},
-        font={"color": INK},
-        legend={"orientation": "h", "y": 1.12},
+    axes.tick_params(length=0)
+    label_static(
+        axes,
+        "Fraction of injected transits recovered by the search",
+        "Injected period [days]",
+        "Injected depth [ppm]",
     )
-    figure.update_xaxes(gridcolor=GRID)
-    figure.update_yaxes(gridcolor=GRID)
-    return figure
+    bar = figure.colorbar(image, ax=axes, label="Recovered fraction [%]")
+    bar.ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(1, symbol=""))
+    add_static_source(figure, "Data: TESS SPOC (MAST). n: injected transits per cell")
+    figure.savefig(path)
 
 
 def interactive_detections(detections: pd.DataFrame) -> go.Figure:
@@ -283,7 +264,7 @@ def interactive_detections(detections: pd.DataFrame) -> go.Figure:
             x=rows["period_days"],
             y=rows["depth_ppm"],
             mode="markers",
-            name=f"{name} ({len(rows)})",
+            name=f"{CLASS_LABELS[name]} ({len(rows)})",
             marker={
                 "color": color,
                 "symbol": symbol,
@@ -296,9 +277,24 @@ def interactive_detections(detections: pd.DataFrame) -> go.Figure:
                 "<br>SNR %{customdata[1]:.1f}<br>SDE %{customdata[2]:.1f}"
             ),
         )
-    figure.update_xaxes(type="log", title="Period (days)")
-    figure.update_yaxes(type="log", title="Depth (ppm)")
-    return style_plotly(figure, 460)
+    new = detections[detections["classification"] == NEW]
+    figure.add_scatter(
+        x=new["period_days"],
+        y=new["depth_ppm"],
+        mode="text",
+        text=[f"  TIC {tic_id}" for tic_id in new["tic_id"]],
+        textposition="middle right",
+        hoverinfo="skip",
+        showlegend=False,
+    )
+    set_plotly_log_axis(figure, "x", PERIOD_TICKS)
+    set_plotly_log_axis(figure, "y", DEPTH_TICKS)
+    figure.update_xaxes(title="Period [days]")
+    figure.update_yaxes(title="Transit depth [ppm]")
+    style_plotly(figure, 540, SOURCE)
+    # Room for a three-line legend below the Plotly toolbar on narrow screens.
+    figure.update_layout(margin_t=105)
+    return figure
 
 
 def interactive_completeness(completeness: pd.DataFrame) -> go.Figure:
@@ -345,9 +341,12 @@ def interactive_completeness(completeness: pd.DataFrame) -> go.Figure:
             ),
         )
     )
-    figure.update_xaxes(title="Injected period (days)", type="category")
-    figure.update_yaxes(title="Injected depth (ppm)", type="category")
-    return style_plotly(figure, 460)
+    figure.update_xaxes(title="Injected period [days]", type="category")
+    figure.update_yaxes(title="Injected depth [ppm]", type="category")
+    style_plotly(figure, 500, "Data: TESS SPOC (MAST)")
+    figure.update_xaxes(ticks="")
+    figure.update_yaxes(ticks="")
+    return figure
 
 
 def interactive_fold(folded: pd.DataFrame, period_days: float) -> go.Figure:
@@ -374,9 +373,9 @@ def interactive_fold(folded: pd.DataFrame, period_days: float) -> go.Figure:
             hovertemplate="%{x:.2f} h<br>%{y:.0f} ppm<extra></extra>",
         )
     )
-    figure.update_xaxes(title="Time from mid-transit (hours)")
-    figure.update_yaxes(title="Relative flux (ppm)")
-    return style_plotly(figure, 340)
+    figure.update_xaxes(title="Time from mid-transit [hours]")
+    figure.update_yaxes(title="Relative flux [ppm]")
+    return style_plotly(figure, 380, "Data: TESS SPOC (MAST), binned in phase")
 
 
 def detection_limits(completeness: pd.DataFrame, target: float) -> pd.DataFrame:
